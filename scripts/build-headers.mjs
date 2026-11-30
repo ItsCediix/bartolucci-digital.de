@@ -33,10 +33,10 @@ const csp = [
   `script-src ${scriptSrc}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "connect-src 'none'",
+  "connect-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
-  "form-action 'none'",
+  "form-action 'self'",
   "object-src 'none'",
 ].join('; ');
 

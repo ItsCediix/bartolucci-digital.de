@@ -5,7 +5,7 @@
 //   - a page contains \r\n (the hash in _headers would not match the deployed LF file),
 //   - an executable inline <script> (no src, not a JSON data block) has no matching sha256 in script-src,
 //   - a sha256 in script-src (or style-src) matches no inline block on any page (stale hash),
-//   - script-src allows 'unsafe-inline', or form-action / connect-src are no longer 'none'.
+//   - script-src allows 'unsafe-inline', or form-action / connect-src allow more than 'self' (Kontaktformular postet an /api/kontakt).
 // Inline <style> blocks are hashed and compared only when style-src lists hashes; with 'unsafe-inline' in
 // style-src (the state since v9: the skyline uses style attributes) they are not covered by a hash and only counted.
 // No dependencies. Run after `npm run build`: node scripts/qa-csp.mjs (also `npm run qa:csp`).
@@ -31,8 +31,8 @@ const problems = [];
 const rows = [];
 const policy = (cond, msg) => { if (!cond) problems.push({file: '_headers', pos: '-', expected: msg, found: 'not set'}); };
 policy(!(directives['script-src'] || []).includes("'unsafe-inline'"), "script-src without 'unsafe-inline'");
-policy((directives['form-action'] || []).join(' ') === "'none'", "form-action 'none'");
-policy((directives['connect-src'] || []).join(' ') === "'none'", "connect-src 'none'");
+policy((directives['form-action'] || []).join(' ') === "'self'", "form-action 'self'");
+policy((directives['connect-src'] || []).join(' ') === "'self'", "connect-src 'self'");
 
 const scriptHashes = hashesOf('script-src');
 const styleHashes = hashesOf('style-src');

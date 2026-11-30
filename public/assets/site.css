@@ -452,6 +452,26 @@ html[data-theme='dark'] .sky-layer.sky-ship { color: var(--end-sky); opacity: 0.
 html[data-mode='mobile'] .contact-val { font-size: 15px; }
 .contact-copy .lead { margin-top: 16px; }
 .contact-note { margin-top: 18px; color: var(--ink-3); font-size: 15px; }
+/* Kontaktformular (Test): Karte unter den Kontaktzeilen, gleiche Optik wie die Zeilen */
+.contact-form { position: relative; display: grid; gap: 14px; margin-top: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cf-field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2, var(--ink)); }
+.cf-field b { color: var(--accent); font-weight: 600; }
+.cf-field input, .cf-field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; transition: border-color 0.2s; }
+.cf-field textarea { resize: vertical; min-height: 104px; }
+.cf-field input:focus, .cf-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+.cf-check input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
+.cf-check a { color: inherit; }
+.cf-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cf-foot .btn:disabled { opacity: 0.6; cursor: progress; }
+.cf-status { font-size: 14px; color: var(--ink-3); }
+.cf-status[data-kind='ok'] { color: #1f7a4d; font-weight: 600; }
+.cf-status[data-kind='err'] { color: #b42318; font-weight: 600; }
+html[data-theme='dark'] .cf-status[data-kind='ok'] { color: #6ee7a8; }
+html[data-theme='dark'] .cf-status[data-kind='err'] { color: #fda29b; }
+@media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; } }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--ink-3); font-size: 14px; }
