@@ -23,6 +23,7 @@
 ## Seiten
 
 - [Startseite](https://bartolucci-digital.de/): Leistungen, Ablauf, Preise, Team, Kontakt
+- [Digitale Stempelkarte](https://bartolucci-digital.de/stempelkarten): digitale Stempelkarte ohne App für Friseure, Cafés und Bäckereien in Hamburg, Einrichtung und Betreuung durch uns (Pilotphase)
 - [Häufige Fragen](https://bartolucci-digital.de/faq): Kosten, Zahlung, Kündigung, Ablauf, Technik, Datenschutz, KI-Einsatz
 - [Impressum](https://bartolucci-digital.de/impressum)
 - [Datenschutz](https://bartolucci-digital.de/datenschutz)
