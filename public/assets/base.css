@@ -479,6 +479,9 @@ html[data-theme='dark'] .cf-status[data-kind='err'] { color: #fda29b; }
 .site-footer .foot-brand img { width: 22px; height: 21px; flex: none; }
 .site-footer a { color: var(--ink-2); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* exali Haftpflicht-Siegel: local PNG (no request to exali on page load, CSP img-src stays 'self'); only the click leaves the site */
+.site-footer .foot-seal { display: block; flex: none; line-height: 0; border-radius: 6px; }
+.site-footer .foot-seal img { width: 90px; height: 100px; display: block; }
 
 /* ---------- legal pages ---------- */
 .legal { width: min(100% - 2 * var(--gutter), var(--content-max)); margin: 0 auto; padding: clamp(40px, 5vw, 120px) 0 clamp(56px, 7vw, 160px); }
