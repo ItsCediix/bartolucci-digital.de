@@ -1,63 +1,62 @@
 # bartolucci-digital.de
 
-Statische Website von Bartolucci Digital (Hamburg). Kein Framework, kein Bundler, keine
-Anfragen an fremde Server. Gehostet als Cloudflare Workers Static Assets (`wrangler.jsonc`,
-`assets.directory = ./public`).
+Website von Bartolucci Digital (Hamburg), gebaut mit [Astro](https://astro.build) (statische Ausgabe, kein
+Client-Framework, keine Anfragen an fremde Server). Cloudflare Worker `bartolucci-digital-de`: statische Dateien
+aus `dist/`, dazu `POST /api/kontakt` für das Kontaktformular (`src/worker.js`).
 
-## Aufbau (v18)
+## Wo ändere ich was?
 
+Gemeinsame Teile gibt es nur einmal, jede Seite benutzt sie.
+
+| Was | Datei |
+| --- | --- |
+| Firmenname, E-Mail, Telefon, Adresse, Gründer, Profile, Menüpunkte, Siegel-Link | `src/config/site.ts` |
+| Header | `src/components/Header.astro` |
+| Footer | `src/components/Footer.astro` |
+| Haftpflicht-Siegel | `src/components/HaftpflichtBadge.astro` |
+| Kontaktbereich mit Formular (Skyline: `skyline.html` daneben) | `src/components/Kontakt.astro` |
+| `<head>`, Meta-Tags, Grundgerüst | `src/layouts/BaseLayout.astro` |
+| Seiteninhalte | `src/pages/*.astro` |
+| Preise | `public/data/offer.json` (bei `slotsLeft: 0` nur noch der reguläre Preis) |
+| Fragen und Antworten | `public/data/faq.json`, `public/data/stempelkarten.json` |
+| CSS/JS | `public/assets/` (`base.css` gilt für alle Seiten, `scenes`/`desktop`/`mobile` nur für die Startseite) |
+
+E-Mail und Telefon stehen zusätzlich als Text in `public/llms.txt`, `public/data/faq.json`,
+`public/assets/contact-form.js`, `src/worker.js` und `wrangler.jsonc`.
+
+### Neue Unterseite
+
+`src/pages/beispiel.astro` anlegen, daraus wird `/beispiel`:
+
+```astro
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Kontakt from '../components/Kontakt.astro';
+---
+<BaseLayout path="/beispiel" title="Titel | Bartolucci Digital" description="…" breadcrumb="Beispiel" hasKontakt>
+<main id="main">
+  <section class="section"><div class="wrap"><h1 class="h-display">Überschrift</h1></div></section>
+  <Kontakt />
+</main>
+</BaseLayout>
 ```
-public/
-  index.html            eine Seite, statisches HTML: Kapiteltexte, Preiskarte, Kontakt, die drei DOM-Szenen und
-                        der Footer stehen komplett im <body> (lesbar ohne JavaScript, für Crawler ohne JS-Ausführung).
-                        Ein Inline-Skript im <head> setzt vor dem ersten Paint Theme und Modus (desktop/mobile),
-                        eines am Ende von <body> baut im Mobil-Modus die Kapitel zu Karten um. Keine <template>s mehr.
-                        Preiskarte, Kontaktzeilen und JSON-LD werden von scripts/build-static.mjs zwischen
-                        Markern (<!-- offer:start --> …) aus data/offer.json + data/company.json erzeugt.
-  impressum.html        rechtlich finaler Text aus main, nur neu gestylt
-  datenschutz.html      rechtlich finaler Text aus main, nur neu gestylt
-  assets/               base.css, scenes.css/js (Handy-Szenen), desktop.css/js, mobile.css/js, shared.js,
-                        logo.svg, logo-dark.svg, logo-mark(-dark).svg, skyline-hamburg.svg, og.png
-  data/                 chapters.json (Kapitel, Beats: Doku), offer.json (Preise), company.json (Firmendaten für
-                        Kontaktzeilen, Mailto und JSON-LD); nichts davon wird zur Laufzeit geladen
-  fonts/                Inter 400/600/800 (woff2, OFL)
-  vendor/               gsap.min.js, ScrollTrigger.min.js, lenis.min.js (lokal, kein CDN)
-  _headers              CSP + Sicherheits-Header + Cache-Control (generiert)
-scripts/
-  brand.mjs             Logo-Varianten + Favicons aus dem verbindlichen Logo-SVG (sharp)
-  og.mjs                og.png (1200 × 630) per Playwright
-  build-static.mjs      offer.json + company.json → Preiskarte, Kontaktzeilen, JSON-LD in index.html (Marker)
-  build-seo.mjs         BreadcrumbList-JSON-LD der Unterseiten, sitemap.xml (alle Seiten ohne noindex, lastmod = Git-Datum),
-                        Gates: JSON-LD parsebar, Canonical, IndexNow-Schlüsseldatei, llms.txt-Preise
-  build-css.mjs         base + scenes + desktop + mobile.css → public/assets/site.css (nur die Startseite lädt die Datei)
-  team-images.mjs       Teamfotos 960 × 960 ohne Metadaten, dazu .webp und .avif für das <picture> auf der Startseite
-  build-version.mjs     ?v=<hash> an jede /assets-, /vendor- und /data-Referenz
-  build-headers.mjs     schreibt public/_headers (Hashes der beiden Inline-Skripte)
-  vendor.mjs            kopiert Bibliotheken + Schriften aus node_modules nach public/
-  check-sizes.mjs       10 größte Dateien, 25-MB-Grenze je Datei, 3-MB-Budget für public/
-  qa-shots.mjs          Playwright-Screenshots (Desktop hell/dunkel, Mobil 390/360, reduced motion) + Netzwerk-Log
-  qa-scenes.mjs         Standbilder jeder Szene bei 0/50/100 % ihres Scroll-Timelines
-  qa-lighthouse.mjs     Lighthouse Desktop + Mobil
-  qa-legal.mjs          Textvergleich Impressum/Datenschutz gegen origin/main
-  package.mjs           Liefer-ZIP
-```
+
+Ohne Kontaktbereich `<Kontakt />` und `hasKontakt` weglassen. Sitemap, Cache-Regeln und CSP entstehen beim Build.
+Von Hand: Zeile in `public/llms.txt`, bei Bedarf ein Link in `site.ts`.
 
 ## Befehle
 
 ```bash
-npm install                      # nur devDependencies
-npm run vendor                   # Bibliotheken + Schriften nach public/
-npm run brand                    # Logo-Varianten + Favicons neu erzeugen
-npm run build                    # Preiskarte/Kontakt/JSON-LD, Asset-Hashes und _headers neu erzeugen
-npm run serve                    # http://localhost:4173
-npm run qa:shots                 # Screenshots nach review/, Netzwerk-Assertion
-npm run qa:lighthouse
-npm run check:sizes
+npm install
+npm run dev          # Vorschau mit Live-Reload, ohne Formular
+npm run build        # fertige Seite nach dist/, mit Prüfungen (danach public/sitemap.xml mit committen)
+npm run preview      # wie auf Cloudflare: Worker, Formular (Mail nur simuliert), Redirects
+npm run images       # Teamfotos aus assets-src/ neu erzeugen
+npm run qa:legal     # Impressum/Datenschutz gegen den Stand vor Astro vergleichen
 ```
 
-### Preise ändern
-
-`public/data/offer.json` bearbeiten, danach `npm run build`. Bei `slotsLeft: 0` zeigt die Seite automatisch nur den regulären Preis.
+Ein Push auf `main` geht live. `wrangler.jsonc` startet den Build selbst (`build.command`), im Cloudflare-Dashboard
+ist dafür kein Build command nötig. Node-Version: `.node-version`.
 
 ## Funktionsweise
 
@@ -70,6 +69,6 @@ npm run check:sizes
 
 ## SEO / KEO
 
-- JSON-LD der Startseite ist ein `@graph` (Organisation `#organization`, beide Gründer als Person, WebSite `#website`), Daten aus `data/company.json`; FAQ und Unterseiten verweisen per `@id` darauf.
+- JSON-LD der Startseite ist ein `@graph` (Organisation `#organization`, beide Gründer als Person, WebSite `#website`), Daten aus `src/config/site.ts`; FAQ und Unterseiten verweisen per `@id` darauf.
 - `public/llms.txt` und `public/robots.txt` sind von Hand gepflegt; `build-seo.mjs` prüft, dass llms.txt die Preise aus `offer.json` nennt.
 - IndexNow: `.github/workflows/indexnow.yml` meldet nach jedem Push auf `main` alle URLs aus `sitemap.xml` an api.indexnow.org (Schlüssel = Name der Datei `public/<32 hex>.txt`). Schlägt nie fehl.
