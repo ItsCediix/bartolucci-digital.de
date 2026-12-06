@@ -24,8 +24,8 @@ jobs:
           if [ -z "$KEYFILE" ]; then echo "::warning::no IndexNow key file in public/"; exit 0; fi
           KEY=${KEYFILE%.txt}
           KEYURL="https://$HOST/$KEYFILE"
-          # give the Cloudflare deploy of this push a head start, then wait (max ~5 min) for the key file
-          sleep 45
+          # give the Cloudflare build (npm ci + Astro) and deploy of this push a head start, then wait (max ~5 min) for the key file
+          sleep 180
           ok=0
           for i in $(seq 1 26); do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$KEYURL" || true)

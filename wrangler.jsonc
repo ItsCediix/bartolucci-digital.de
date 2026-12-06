@@ -3,12 +3,14 @@
   "name": "bartolucci-digital-de",
   "compatibility_date": "2026-10-01",
   "main": "src/worker.js",
+  // Astro baut nach ./dist; läuft automatisch vor jedem wrangler deploy / versions upload / dev
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     // nur /api/* geht durch den Worker, alles andere liefert Cloudflare direkt aus (wie bisher)
     "run_worker_first": ["/api/*"],
-    // v18 (Audit M17): unbekannte Pfade bekommen public/404.html mit Status 404 (vorher: leere Antwort)
+    // v18 (Audit M17): unbekannte Pfade bekommen dist/404.html mit Status 404 (vorher: leere Antwort)
     "not_found_handling": "404-page"
   },
   "send_email": [
