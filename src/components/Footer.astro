@@ -1,0 +1,12 @@
+---
+import HaftpflichtBadge from './HaftpflichtBadge.astro';
+import {company, footerNav} from '../config/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand"><img class="logo-light" src="/assets/logo-mark.svg" alt="" width="22" height="21"><img class="logo-dark" src="/assets/logo-mark-dark.svg" alt="" width="22" height="21"><span>© <span data-year>{new Date().getFullYear()}</span> {company.legalName} · {company.address.addressLocality}</span></p>
+    <p>Webdesign Hamburg · Website zum Festpreis</p>
+    <nav aria-label="Weitere Seiten">{footerNav.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <HaftpflichtBadge />
+  </div>
+</footer>

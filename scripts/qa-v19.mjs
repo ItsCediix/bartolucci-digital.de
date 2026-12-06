@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // QA v19 (31.10.): hero wording, "Beispielprojekt" label, jump-link navigation. Needs a server that sends the CSP from
-// public/_headers (a blocked inline script must show up as a console error): node scripts/serve-headers.mjs --port 4174
+// dist/_headers (a blocked inline script must show up as a console error): node scripts/serve-headers.mjs --port 4174
 //   node scripts/qa-v19.mjs [--base http://localhost:4174] [--out review_v19]
 //  - 1440, 1920 desktop and 390 mobile (touch), light and dark: hero shot (label visible), the label above every
 //    scene without covering scene content, header height 71 px

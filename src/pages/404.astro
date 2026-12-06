@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {company} from '../config/site';
+---
+<BaseLayout title="Seite nicht gefunden · Bartolucci Digital" noindex>
+<style is:inline slot="head">.nf-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}</style>
+<main class="legal">
+  <a class="back" href="/">← Zur Startseite</a>
+  <h1>Diese Seite gibt es nicht.</h1>
+  <p>Vielleicht ist der Link alt, vielleicht ein Tippfehler. Alles Wichtige steht auf der Startseite: was wir bauen, was es kostet und wie du uns erreichst.</p>
+  <div class="nf-row">
+    <a class="btn btn-primary" href="/">Zur Startseite</a>
+    <a class="btn btn-ghost" href={`tel:${company.phone.e164}`}>{company.phone.display}</a>
+    <a class="btn btn-ghost" href={`mailto:${company.email}`}>Mail schreiben</a>
+  </div>
+</main>
+</BaseLayout>

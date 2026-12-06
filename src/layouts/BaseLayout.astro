@@ -1,0 +1,93 @@
+---
+// Frame of every page: <head>, header, footer. The page itself provides <main>.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {company} from '../config/site';
+
+interface Props {
+  title: string;
+  /** URL path without trailing slash, e.g. "/faq". Left out only on the 404 page (no canonical, no OG tags). */
+  path?: string;
+  description?: string;
+  /** default: title / description */
+  ogTitle?: string;
+  ogDescription?: string;
+  /** name of the page in the BreadcrumbList JSON-LD (every subpage) */
+  breadcrumb?: string;
+  noindex?: boolean;
+  /** the page contains <Kontakt /> */
+  hasKontakt?: boolean;
+  styles?: string[];
+  scripts?: string[];
+  jsonLd?: object[];
+}
+const {
+  title, path, description, ogTitle = title, ogDescription = description, breadcrumb,
+  noindex = false, hasKontakt = false, styles = ['/assets/base.css'], scripts = [], jsonLd = [],
+} = Astro.props;
+
+// as before Astro: only the start page and /stempelkarten extend under the notch, the text pages keep their margin
+const viewport = `width=device-width, initial-scale=1${hasKontakt ? ', viewport-fit=cover' : ''}`;
+const canonical = path && new URL(path, company.url).href;
+const ogAlt = 'Logo bartolucci digital mit der Zeile Eine Website für deinen Betrieb, Hamburg';
+const blocks = [...jsonLd];
+if (breadcrumb) {
+  blocks.push({'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Startseite', item: company.url},
+    {'@type': 'ListItem', position: 2, name: breadcrumb, item: canonical},
+  ]});
+}
+---
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-mode="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content={viewport}>
+<title>{title}</title>
+{noindex && <meta name="robots" content="noindex">}
+{description && <meta name="description" content={description}>}
+{!noindex && <meta name="author" content={company.founders.map((f) => f.name).join(', ')}>}
+{canonical && <link rel="canonical" href={canonical}>}
+<meta name="theme-color" content="#faf8f3" data-theme-color>
+<meta name="color-scheme" content="light dark">
+<script is:inline>/* v18 boot: the body is static HTML, so only the js marker, the saved theme and the layout mode are set
+   here, before the first paint (M1). Mode: touch + portrait or narrower than 768 px -> mobile; ?mode= forces one. */
+(function(){var d=document,h=d.documentElement;h.classList.add('js');var q=null;try{q=new URLSearchParams(location.search).get('mode')}catch(e){}var t=null;try{t=localStorage.getItem('bd-theme')}catch(e){}t=t==='dark'?'dark':'light';h.setAttribute('data-theme',t);var mc=d.querySelector('meta[data-theme-color]');if(mc)mc.setAttribute('content',t==='dark'?'#0b1220':'#faf8f3');var m;if(q==='desktop'||q==='mobile'){m=q}else{m=(matchMedia('(pointer: coarse)').matches&&matchMedia('(orientation: portrait)').matches)||innerWidth<768?'mobile':'desktop'}h.setAttribute('data-mode',m)})();
+</script>
+{canonical && <Fragment>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content={company.name}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={company.image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={ogAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={ogDescription}>
+<meta name="twitter:image" content={company.image}>
+<meta name="twitter:image:alt" content={ogAlt}>
+</Fragment>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+{styles.map((href) => <link rel="stylesheet" href={href}>)}
+{['/assets/shared.js', ...scripts].map((src) => <script is:inline src={src} defer></script>)}
+{blocks.map((b) => <script is:inline type="application/ld+json" set:html={JSON.stringify(b).replace(/</g, '\\u003c')}></script>)}
+<slot name="head" />
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div class="f f1"></div><div class="f f2"></div><div class="f f4"></div><div class="f f3"></div><div class="grain"></div></div>
+{hasKontakt && <a class="skip" href="#kontakt">Zum Kontakt springen</a>}
+<Header isHome={path === '/'} hasKontakt={hasKontakt} />
+<slot />
+<Footer />
+<slot name="end" />
+</body>
+</html>

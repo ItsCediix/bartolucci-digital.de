@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// QA v18 (audit of 28.10.): screenshots and gates for the audit measures. Needs `npx serve public -l 4173`.
+// QA v18 (audit of 28.10.): screenshots and gates for the audit measures. Needs `npx serve dist -l 4173`.
 //   node scripts/qa-v18.mjs [--base http://localhost:4173] [--out review_v18]
 //  - 1440, 1920, 390, iPad portrait (768 × 1024, touch) and landscape (1024 × 768, touch), light and dark: hero and
 //    full page after a scroll-through; 0 console errors, 0 page errors, 0 third-party requests (gate)
@@ -17,7 +17,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, 'dist');
 const args = process.argv.slice(2);
 const opt = (n, def) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : def; };
 const BASE = opt('base', 'http://localhost:4173');

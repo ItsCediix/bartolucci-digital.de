@@ -6,7 +6,7 @@
 //  - review/scene_website_100_<w>.png at 1440 and 1920: website scene width vs. stage column, demo headline px
 //  - page length of / at 1440 × 900 in viewport heights, scroll distance per chapter, beat-vs-copy visibility
 //  - review/preise_<w>[_dark].png at 1440 and 2560
-// Writes review/v12-qa.json. Needs `npx serve public -l 4173` running.
+// Writes review/v12-qa.json. Needs `npx serve dist -l 4173` running.
 //   node scripts/qa-v12.mjs [--base http://localhost:4173] [--out review]
 import fs from 'node:fs';
 import path from 'node:path';

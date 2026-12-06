@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cache-busting (v15): every src/href to /assets, /vendor or /data on the three pages gets ?v=<first 10 hex of the
+// Cache-busting (v15): every src/href to /assets, /vendor or /data on every built page gets ?v=<first 10 hex of the
 // file's SHA-256>, so these paths can be cached as immutable (see build-headers.mjs) and a changed file is a new URL.
 // The HTML itself is served no-cache. Idempotent: an existing ?v=… is replaced, a #fragment is kept; files that do
 // not exist (team photos not yet added) stay untouched. Runs in `npm run build`, before build-headers.mjs.
@@ -9,7 +9,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, 'dist');
 
 // v19: text files are hashed with LF line endings, whatever the checkout has. The deploy serves the LF files from git;
 // a CRLF working copy (Windows, core.autocrlf) used to give unchanged files a new ?v= on every machine switch.
@@ -27,9 +27,8 @@ const hash = (rel) => {
 
 let total = 0;
 // v18: 404.html joins the pages; srcset lists (team photos as AVIF/WebP, M16) get the same ?v= per candidate
-for (const page of ['index.html', 'impressum.html', 'datenschutz.html', 'faq.html', 'stempelkarten.html', '404.html']) {
+for (const page of fs.readdirSync(PUB, {recursive: true}).filter((f) => f.endsWith('.html'))) {
   const file = path.join(PUB, page);
-  if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, 'utf8');
   let n = 0;
   let out = html.replace(/\b(src|href)="(\/(?:assets|vendor|data)\/[^"?#]+)(\?v=[^"#]*)?(#[^"]*)?"/g, (all, attr, p, _v, frag = '') => {

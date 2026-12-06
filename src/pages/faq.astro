@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqItem from '../components/FaqItem.astro';
+import {company} from '../config/site';
+import {faqPage} from '../lib/render.mjs';
+import faq from '../../public/data/faq.json';
+
+const jsonLd = {'@context': 'https://schema.org', '@type': 'FAQPage', ...faqPage(company.url + 'faq', faq.groups.flatMap((g) => g.items))};
+---
+<BaseLayout
+  path="/faq"
+  title="Häufige Fragen: Kosten, Ablauf, Betreuung | Bartolucci Digital"
+  description="Was kostet eine Website, wie lange dauert es, kann ich die Betreuung kündigen? Antworten auf die häufigsten Fragen an Bartolucci Digital, Webdesign aus Hamburg."
+  ogTitle="Häufige Fragen | Bartolucci Digital"
+  ogDescription="Kosten, Ablauf, Betreuung, Datenschutz: die häufigsten Fragen zu deiner Website, kurz beantwortet."
+  breadcrumb="Häufige Fragen"
+  jsonLd={[jsonLd]}
+>
+<main class="legal faq">
+  <a class="back" href="/">← Zur Startseite</a>
+  <h1>Häufige Fragen</h1>
+  <p class="faq-lead">Was kostet eine Website, wie lange dauert es, und was passiert nach dem Start? Hier sind die Fragen, die uns Betriebe am häufigsten stellen.</p>
+  <nav class="faq-toc" aria-label="Themen"><ul>{faq.groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul></nav>
+  {faq.groups.map((g) => (
+    <section class="faq-group" id={g.id} aria-labelledby={`${g.id}-h`}>
+      <h2 id={`${g.id}-h`}>{g.title}</h2>
+      {g.items.map((it) => <FaqItem {...it} />)}
+    </section>
+  ))}
+  <div class="faq-cta">
+    <h2>Deine Frage war nicht dabei?</h2>
+    <p>Schreib uns an <a href={`mailto:${company.email}`}>{company.email}</a> oder ruf kurz an: <a href={`tel:${company.phone.e164}`}>{company.phone.display}</a>. Meistens antworten wir am selben Tag.</p>
+  </div>
+</main>
+</BaseLayout>

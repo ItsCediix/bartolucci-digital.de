@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Writes public/_headers (Cloudflare) with a strict CSP. The only inline scripts on the site are in
-// index.html: the one-line `html.js` marker in <head> (v12, CSS start states of the reveals) and the boot
-// script (mode + theme before first paint); their SHA-256 hashes are whitelisted here so script-src stays
+// Writes dist/_headers (Cloudflare) with a strict CSP. The only inline scripts are the boot
+// script in BaseLayout.astro (mode + theme before first paint) and the mobile body script in index.astro; their SHA-256 hashes are whitelisted here so script-src stays
 // 'self' + those hashes. Re-run after changing an inline script: `npm run build`.
 // Caching (v15): /assets, /vendor, /data are referenced with ?v=<content hash> (build-version.mjs) and are
 // immutable for a year; the pages themselves are no-cache, so a deploy is visible on the next load.
@@ -11,10 +10,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, 'dist');
 
 const hashes = new Set();
-for (const file of ['index.html', 'impressum.html', 'datenschutz.html', 'faq.html', 'stempelkarten.html']) {
+const pages = fs.readdirSync(PUB, {recursive: true}).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\\/g, '/')).sort();
+for (const file of pages) {
   // v19: hash the LF form, which is what the deploy serves (v18.1 hashed a CRLF working copy, the scripts were refused);
   // scripts/qa-csp.mjs checks the result against the built pages
   const html = fs.readFileSync(path.join(PUB, file), 'utf8').replace(/\r\n/g, '\n');
@@ -64,19 +64,10 @@ const headers = `/*
 /
   Cache-Control: no-cache
 
-/impressum
+${pages.filter((f) => f !== 'index.html' && f !== '404.html').map((f) => `/${f.slice(0, -5)}
   Cache-Control: no-cache
 
-/datenschutz
-  Cache-Control: no-cache
-
-/faq
-  Cache-Control: no-cache
-
-/stempelkarten
-  Cache-Control: no-cache
-
-/*.html
+`).join('')}/*.html
   Cache-Control: no-cache
 `;
 fs.writeFileSync(path.join(PUB, '_headers'), headers);

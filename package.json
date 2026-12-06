@@ -2,13 +2,16 @@
   "name": "bartolucci-digital.de",
   "version": "1.0.0",
   "private": true,
-  "description": "Bartolucci Digital – statische Website (v18: Inhalt als statisches HTML im Body, JS nur noch für Bühne, Szenen und Theme)",
+  "description": "Bartolucci Digital – Website (Astro, statische Ausgabe) und Worker für das Kontaktformular",
   "type": "module",
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build-css.mjs && node scripts/build-seo.mjs && node scripts/build-version.mjs && node scripts/build-headers.mjs && node scripts/qa-csp.mjs",
+    "preview": "wrangler dev",
+    "serve": "serve dist -l 4173",
+    "images": "node scripts/team-images.mjs",
     "vendor": "node scripts/vendor.mjs",
     "brand": "node scripts/brand.mjs",
-    "build": "node scripts/team-images.mjs && node scripts/build-static.mjs && node scripts/build-faq.mjs && node scripts/build-stempelkarten.mjs && node scripts/build-seo.mjs && node scripts/build-css.mjs && node scripts/build-version.mjs && node scripts/build-headers.mjs && node scripts/qa-csp.mjs",
-    "serve": "serve public -l 4173",
     "check:sizes": "node scripts/check-sizes.mjs",
     "qa:shots": "node scripts/qa-shots.mjs",
     "qa:scenes": "node scripts/qa-scenes.mjs",
@@ -19,11 +22,13 @@
   },
   "devDependencies": {
     "@fontsource/inter": "^5.2.6",
+    "astro": "^7.4.14",
     "gsap": "^3.13.0",
     "lenis": "^1.3.11",
     "lighthouse": "^12.8.2",
     "playwright": "^1.56.0",
     "serve": "^14.2.5",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "wrangler": "^4.171.0"
   }
 }

@@ -6,7 +6,7 @@
 //     visible (opacity > 0, in the layout) and in document order; prices and contact lines readable
 //  3. Playwright with JavaScript enabled: no request for /data/*, the deferred scripts enhance the static DOM
 //     (stage scenes present, chapters still the static sections / cards, no duplicate ids)
-// Needs `npx serve public -l 4173` running.   node scripts/qa-static.mjs [--base …] [--out review]
+// Needs `npx serve dist -l 4173` running.   node scripts/qa-static.mjs [--base …] [--out review]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -18,8 +18,8 @@ const opt = (n, def) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args
 const BASE = opt('base', 'http://localhost:4173');
 const OUT = path.resolve(ROOT, opt('out', 'review'));
 fs.mkdirSync(OUT, {recursive: true});
-const company = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'company.json'), 'utf8'));
-const offer = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'offer.json'), 'utf8'));
+const company = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'data', 'company.json'), 'utf8'));
+const offer = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'data', 'offer.json'), 'utf8'));
 const nb = (s) => s.replace(/ /g, ' ');
 const gate = {};
 

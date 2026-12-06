@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqItem from '../components/FaqItem.astro';
+import Kontakt from '../components/Kontakt.astro';
+import {company} from '../config/site';
+import {faqPage, mailto, ORG_ID} from '../lib/render.mjs';
+import data from '../../public/data/stempelkarten.json';
+
+const url = company.url + 'stempelkarten';
+const pilotMail = mailto(company.email, 'Stempelkarte: Pilotgeschäft', ['Hallo Luca, hallo Cederic,', '', 'ich interessiere mich für die digitale Stempelkarte.', '', 'Geschäft: ', 'Branche: ', 'Stadtteil: ', '', 'Viele Grüße']);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'Digitale Stempelkarte',
+      serviceType: 'Digitale Stempelkarte für lokale Geschäfte',
+      description: 'Digitale Stempelkarte ohne App für Läden in Hamburg: Kunden holen die Karte per QR-Code oder NFC-Aufkleber aufs Handy, das Personal stempelt mit einem normalen Handy. Mit Einrichtung, Flyer und Aufklebern, Einweisung und Ansprechpartner in Hamburg. Pilotphase, Preis auf Anfrage.',
+      url: url,
+      provider: {'@id': ORG_ID},
+      areaServed: {'@type': 'City', name: company.areaServed},
+      audience: {'@type': 'BusinessAudience', name: 'Friseure, Barbershops, Cafés, Restaurants und Bäckereien'},
+    },
+    {'@type': 'FAQPage', '@id': url + '#fragen', ...faqPage(url, data.faq)},
+  ],
+};
+---
+<BaseLayout
+  path="/stempelkarten"
+  title="Digitale Stempelkarte ohne App für Läden in Hamburg | Bartolucci Digital"
+  description="Digitale Stempelkarte ohne App für Friseure, Cafés und Bäckereien in Hamburg: Stempel auf dem Handy, Einrichtung und Betreuung von uns. Jetzt in der Pilotphase."
+  ogTitle="Digitale Stempelkarte für deinen Laden | Bartolucci Digital"
+  ogDescription="Deine Kunden sammeln Stempel auf dem Handy, ohne App. Wir richten alles ein, in Hamburg. Pilotgeschäfte gesucht."
+  breadcrumb="Die Stempelkarte"
+  styles={['/assets/base.css', '/assets/stempelkarten.css']}
+  jsonLd={[jsonLd]}
+  hasKontakt
+>
+<main id="main" class="sk">
+  <section class="section sk-hero" aria-labelledby="sk-h1">
+    <div class="wrap sk-hero-wrap">
+      <div class="sk-hero-copy">
+        <p class="sk-pill">Digitale Stempelkarte · Pilotphase</p>
+        <h1 class="h-display sk-h1" id="sk-h1">Die Stempelkarte <span>aufs Handy, ohne App.</span></h1>
+        <p class="lead">Deine Kunden sammeln Stempel auf dem Handy statt auf Pappe, und du siehst, wer wiederkommt. Wir richten alles ein: Karte, Aufsteller, Einweisung. Für Friseure, Barbershops, Cafés, Restaurants und Bäckereien in Hamburg.</p>
+        <div class="sk-cta">
+          <a class="btn btn-primary btn-lg" href={pilotMail}>Pilotgeschäft werden<svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#so-gehts">So funktioniert’s</a>
+        </div>
+        <p class="sk-pilot"><strong>Pilotphase:</strong> Die Stempelkarte ist fertig gebaut und läuft bei uns im Testbetrieb. Jetzt suchen wir die ersten Geschäfte in Hamburg, die sie mit uns einführen.</p>
+      </div>
+
+      <figure class="sk-mock" aria-label="Beispiel: eine digitale Stempelkarte auf dem Handy mit 9 von 10 Stempeln, daneben die Bestätigung im Scanner des Personals">
+        <figcaption class="sk-tag">Beispielkarte · Café erfunden</figcaption>
+        <div class="sk-phone" aria-hidden="true">
+          <div class="sk-screen">
+            <div class="sk-card">
+              <div class="sk-card-head"><span class="sk-card-logo"><i></i><i></i></span><div><b>Café am Eck</b><small>Stempelkarte</small></div></div>
+              <ol class="sk-stamps">
+                <li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li>
+                <li class="on"></li><li class="on"></li><li class="on"></li><li class="on sk-new"></li><li></li>
+              </ol>
+              <div class="sk-card-foot"><b>9 von 10</b><span>10 Stempel = 1 Kaffee aufs Haus</span></div>
+            </div>
+            <div class="sk-code">
+              <svg viewBox="0 0 21 21" class="sk-qr"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zM12 2h1v3h-1zM8 4h3v2H8zM9 8h3v1H9zM0 9h2v2H0zM4 8h3v2H4zM13 8h2v3h-2zM17 9h4v1h-4zM9 11h2v3H9zM15 12h3v2h-3zM19 12h2v4h-2zM12 15h2v2h-2zM8 17h3v1H8zM15 17h3v4h-3zM10 19h3v2h-3zM19 18h2v3h-2z"/></svg>
+              <p>Code <b>K7M-4QX</b></p>
+              <small>An der Kasse vorzeigen</small>
+            </div>
+            <div class="sk-msg"><b>Noch 1 Stempel</b><p>Beim nächsten Stempel gibt es: 1 Kaffee aufs Haus.</p><small>Hinweis zur Karte</small></div>
+          </div>
+        </div>
+        <div class="sk-scan" aria-hidden="true">
+          <span class="sk-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><b>Stempel gesetzt</b><small>9 von 10 · noch 1 bis zur Prämie</small></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="so-gehts" aria-labelledby="so-gehts-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="so-gehts-h">So funktioniert’s: drei Schritte an der Kasse.</h2>
+        <p class="lead">Keine App, kein Konto, kein Lesegerät. Dein Kunde braucht nur sein Handy, dein Team ein normales Handy oder Tablet.</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Schritt 1</p>
+          <div class="tl-body">
+            <h3>Karte holen</h3>
+            <dl class="tl-cols">
+              <div><dt>Dein Kunde</dt><dd>scannt den QR-Code auf dem Aufsteller oder hält sein Handy an den NFC-Aufkleber auf der Theke.</dd></div>
+              <div><dt>Du</dt><dd>musst nichts tun. Aufsteller und Aufkleber bekommst du von uns.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="8" y="6" width="17" height="17" rx="2"/><rect x="8" y="33" width="17" height="17" rx="2"/><rect x="35" y="6" width="17" height="17" rx="2"/><path d="M35 33h6v6M47 33h5M35 45v5h6M47 42v8h5"/><path d="M60 18a10 10 0 0 1 0 20M56 22a5 5 0 0 1 0 12"/></svg>
+              <p><strong>Danach hat dein Kunde:</strong> die Seite zum Anlegen der Karte offen.</p>
+            </div>
+          </div>
+        </li>
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Schritt 2</p>
+          <div class="tl-body">
+            <h3>Karte auf dem Handy</h3>
+            <dl class="tl-cols">
+              <div><dt>Dein Kunde</dt><dd>tippt auf „Karte anlegen“. Ein Name ist nicht nötig. Die Karte öffnet sich im Browser, auf jedem Handy, auch auf dem iPhone.</dd></div>
+              <div><dt>Du</dt><dd>siehst die neue Karte in deiner Übersicht.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="24" y="2" width="24" height="52" rx="5"/><path d="M33 48h6"/><circle cx="31" cy="16" r="2.4"/><circle cx="41" cy="16" r="2.4"/><circle cx="31" cy="26" r="2.4"/><circle class="tl-fill" cx="41" cy="26" r="2.6"/><circle cx="31" cy="36" r="2.4"/><circle cx="41" cy="36" r="2.4"/></svg>
+              <p><strong>Danach hat dein Kunde:</strong> eine Stempelkarte, die nicht mehr im Portemonnaie verloren geht.</p>
+            </div>
+          </div>
+        </li>
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Schritt 3</p>
+          <div class="tl-body">
+            <h3>Stempeln</h3>
+            <dl class="tl-cols">
+              <div><dt>Dein Kunde</dt><dd>zeigt beim Bezahlen seine Karte vor.</dd></div>
+              <div><dt>Dein Team</dt><dd>scannt den Code mit einem normalen Handy oder Tablet, direkt im Browser. Der Stempel erscheint sofort auf der Karte.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><circle cx="36" cy="28" r="22"/><path d="M25 28.5l7.5 7.5L48 20.5"/></svg>
+              <p><strong>Danach hat dein Kunde:</strong> einen Stempel mehr, und nach 10 Stempeln die Prämie, die du festlegst.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="nutzen" aria-labelledby="nutzen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="nutzen-h">Was du davon hast.</h2>
+        <p class="lead">Eine Papierkarte vergisst man zu Hause. Die digitale Karte ist auf dem Handy, und du erfährst endlich, ob deine Stammkunden wiederkommen.</p>
+      </div>
+      <ul class="sk-grid">
+        <li class="sk-benefit">
+          <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><path d="M8 48h56"/><rect x="14" y="30" width="9" height="18" rx="1.5"/><rect x="31" y="20" width="9" height="28" rx="1.5"/><rect class="tl-fill" x="48" y="10" width="9" height="38" rx="1.5"/></svg>
+          <h3>Du siehst, wer wiederkommt.</h3>
+          <p>Deine Übersicht zeigt, wie viele Karten aktiv sind und wie viele Stempel und Prämien pro Tag und Woche dazukommen. Kunden, die zugestimmt haben, siehst du auch einzeln, etwa in der Liste „lange nicht da“.</p>
+        </li>
+        <li class="sk-benefit">
+          <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="14" y="20" width="44" height="30" rx="3"/><path d="M10 20h52v-8H10zM36 12v38"/><path d="M36 12c-4-8-14-8-14-2s10 2 14 2c4 0 14 4 14-2s-10-6-14 2z"/></svg>
+          <h3>Prämie nach 10 Stempeln.</h3>
+          <p>Du legst fest, was es gibt: den Kaffee aufs Haus, Rabatt auf den nächsten Haarschnitt, das Brötchen extra. Dein Team löst die Prämie mit demselben Scan ein.</p>
+        </li>
+        <li class="sk-benefit">
+          <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><path d="M22 40V26a14 14 0 0 1 28 0v14l4 5H18z"/><path d="M31 50a5 5 0 0 0 10 0"/></svg>
+          <h3>Erinnerungen kommen von selbst.</h3>
+          <p>„Noch 1 Stempel bis zur Prämie“ und „Prämie bereit“: Diese Hinweise erscheinen automatisch auf der Karte deines Kunden. Du musst dafür nichts tun.</p>
+        </li>
+        <li class="sk-benefit">
+          <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="10" y="10" width="52" height="34" rx="4"/><path d="M10 14l26 18 26-18"/><circle class="tl-fill" cx="58" cy="12" r="6"/></svg>
+          <h3>Angebote nur an die, die sie wollen.</h3>
+          <p>Du schreibst ein Angebot und siehst vorher eine Vorschau. Es geht nur an Kunden, die ausdrücklich zugestimmt haben, und höchstens einmal pro Woche.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="leistung" aria-labelledby="leistung-h">
+    <div class="wrap price-wrap sk-offer">
+      <div class="price-copy">
+        <h2 class="h-section" id="leistung-h">Wir richten alles ein. Du stempelst.</h2>
+        <p class="lead">Du bekommst keine Software zum Selbstbasteln, sondern einen fertigen Dienst. Maßgeschneidert für deinen Laden und mit einem Ansprechpartner, der in Hamburg zu Hause ist.</p>
+      </div>
+      <div class="price-col">
+        <div class="price">
+          <h3 class="price-h">Das ist drin.</h3>
+          <ul class="facts">
+            <li><strong>Einrichtung:</strong> Prämie, Stempelregeln und Zugänge für dein Team.</li>
+            <li><strong>Kartendesign,</strong> passend zu deinem Laden.</li>
+            <li><strong>Flyer und Aufkleber:</strong> Aufsteller mit QR-Code und NFC-Aufkleber für die Theke.</li>
+            <li><strong>Einweisung deines Teams,</strong> kurz und direkt bei dir im Laden.</li>
+            <li><strong>Ein Ansprechpartner in Hamburg,</strong> der sich kümmert, wenn etwas ist.</li>
+            <li><strong>Auf Wunsch kombiniert</strong> mit deiner Website und der Pflege deines Google-Profils.</li>
+          </ul>
+          <p class="sk-price">Preis auf Anfrage</p>
+          <a class="btn btn-primary btn-lg" href={pilotMail}>Pilotgeschäft werden<svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="datenschutz" aria-labelledby="datenschutz-h">
+    <div class="wrap sk-split">
+      <div>
+        <h2 class="h-section" id="datenschutz-h">Datenschutz, kurz und ehrlich.</h2>
+        <p class="lead">Deine Kunden sollen der Karte vertrauen. Deshalb sammelt sie nur, was sie zum Stempeln braucht.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Die Karte funktioniert ohne Namen.</strong> Vorname, Geburtstag oder E-Mail kann dein Kunde angeben, muss er aber nicht.</li>
+        <li><strong>Angebote nur mit eigener Zustimmung.</strong> Dafür gibt es beim Anlegen ein eigenes Häkchen, das nicht vorausgewählt ist. Die Stempelkarte funktioniert auch ohne.</li>
+        <li><strong>Abbestellen jederzeit.</strong> Ein Tipp auf der Karte genügt, und es kommen keine Angebote mehr.</li>
+        <li><strong>Einzelne Besuche nur mit Zustimmung.</strong> Ohne Zustimmung siehst du nur Summen, nicht, wer wann da war.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="fragen-h">Häufige Fragen zur Stempelkarte.</h2>
+      </div>
+      <div class="sk-faq">
+        {data.faq.map((it) => <FaqItem {...it} />)}
+      </div>
+    </div>
+  </section>
+
+  <Kontakt lead="Erzähl uns in zwei Sätzen, was für einen Laden du hast. Wir melden uns meistens am selben Tag, spätestens am nächsten Werktag, und zeigen dir die Stempelkarte gern direkt bei dir im Laden." />
+</main>
+</BaseLayout>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // QA: freeze every chapter scene at 0 / 50 / 100 % of its beat timeline (desktop 1440 × 900) and save
 // review/scene_<id>_<pct>.png. v13: the timelines are time-based (no scroll timelines), each is paused and
-// seeked once its chapter is active. Needs `npx serve public -l 4173` running.
+// seeked once its chapter is active. Needs `npx serve dist -l 4173` running.
 //   node scripts/qa-scenes.mjs [--base http://localhost:4173] [--out review] [--theme dark]
 import fs from 'node:fs';
 import path from 'node:path';

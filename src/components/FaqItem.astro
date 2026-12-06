@@ -1,0 +1,17 @@
+---
+// One question as <details> (no JavaScript). q: string, a: string[] (paragraphs), from public/data/*.json
+import {company} from '../config/site';
+const {q, a} = Astro.props;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// non-breaking space between number and €
+const nb = (s: string) => s.replace(/(\d) €/g, '$1&nbsp;€');
+// mail address and phone number in answers become links
+const linkify = (html: string) => html
+  .replaceAll(company.email, `<a href="mailto:${company.email}">${company.email}</a>`)
+  .replaceAll(company.phone.display, `<a href="tel:${company.phone.e164}">${company.phone.display.replaceAll(' ', '&nbsp;')}</a>`);
+// the start page links to some of these ids, so rewording a question changes its link
+const id = q.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 7).join('-');
+---
+<details class="faq-item" id={id}><summary><h3 set:html={nb(esc(q))} /></summary><div class="faq-a">{a.map((p: string) => <p set:html={linkify(nb(esc(p)))} />)}</div></details>

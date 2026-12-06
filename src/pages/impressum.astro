@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {company} from '../config/site';
+
+const {address, phone, founders: [luca, cederic]} = company;
+---
+<BaseLayout
+  path="/impressum"
+  title="Impressum – Bartolucci Digital"
+  description="Impressum der Bartolucci Digital GbR, Webdesign aus Hamburg. Gesellschafter: Luca-Kay Bartolucci und Cederic Langpaap."
+  breadcrumb="Impressum"
+  noindex
+>
+<main class="legal">
+  <a class="back" href="/">← Zur Startseite</a>
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    {company.legalName}<br>
+    {address.streetAddress}<br>
+    {address.postalCode} {address.addressLocality}
+  </p>
+
+  <h2>Vertreten durch die Gesellschafter</h2>
+  <p>
+    {luca.name}<br>
+    {cederic.name}
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: {phone.display}<br>
+    E-Mail: <a href={`mailto:${company.email}`}>{company.email}</a>
+  </p>
+
+  <h2>Berufshaftpflichtversicherung</h2>
+  <p>
+    Markel Insurance SE<br>
+    Sophienstraße 26<br>
+    80333 München
+  </p>
+  <p>Räumlicher Geltungsbereich: weltweit, mit Einschränkungen bei Personen- und Sachschäden in den USA.</p>
+
+  <!-- Nur einfügen, falls vorhanden – sonst diesen Abschnitt löschen:
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE…</p>
+  -->
+
+</main>
+</BaseLayout>

@@ -6,7 +6,7 @@
 //     inline opacity (= the hidden state comes from the stylesheet, not from GSAP)
 //  3. same check with desktop.js blocked (no GSAP timeline at all): the CSS alone hides the element
 //  4. v13: the sections after the story (incl. "morgens" and its scene) are hidden at domcontentloaded
-// Needs `npx serve public -l 4173` running.   node scripts/qa-fouc.mjs [--base …] [--out review]
+// Needs `npx serve dist -l 4173` running.   node scripts/qa-fouc.mjs [--base …] [--out review]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

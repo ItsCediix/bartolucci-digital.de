@@ -1,4 +1,4 @@
-// Kontaktformular-Backend (Test). Alles außer POST /api/kontakt liefert weiter die statischen Dateien aus public/.
+// Kontaktformular-Backend (Test). Alles außer POST /api/kontakt liefert weiter die statischen Dateien aus dist/.
 // Versand über das Cloudflare-Binding KONTAKT_MAIL (send_email). Empfänger ist fest im Binding hinterlegt
 // (verifizierte Zieladresse) – das Formular kann also nie an beliebige Adressen schicken.
 // Lokal (wrangler dev) wird der Versand nur simuliert: Wrangler loggt die Mail und legt sie als Datei ab.

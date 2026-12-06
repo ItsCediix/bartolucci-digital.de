@@ -19,7 +19,7 @@ const reviewTo = opt('review-to', null);
 
 const STAGE = path.join(ROOT, '..', 'paket');
 fs.mkdirSync(STAGE, {recursive: true});
-fs.cpSync(path.join(ROOT, 'public'), path.join(STAGE, 'public'), {recursive: true});
+fs.cpSync(path.join(ROOT, 'dist'), path.join(STAGE, 'public'), {recursive: true});
 fs.copyFileSync(REPORT, path.join(STAGE, 'REPORT.md'));
 for (const f of ['START_Website.cmd', 'serve.ps1']) fs.copyFileSync(path.join(STARTER, f), path.join(STAGE, f));
 const reviewFiles = fs.readdirSync(path.join(ROOT, 'review')).filter((f) => /\.(png|html|json|txt)$/.test(f) && !f.startsWith('dom-') && !f.startsWith('og-template'));

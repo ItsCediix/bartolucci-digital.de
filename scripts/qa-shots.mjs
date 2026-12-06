@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // QA: screenshots at defined scroll positions (desktop 1440x900 light + dark, mobile 390x844 + 360x780,
 // reduced motion), network log with origin assertion, console error capture, initial-theme check.
-// Needs `npx serve public -l 4173` running.
+// Needs `npx serve dist -l 4173` running.
 //   node scripts/qa-shots.mjs [--base http://localhost:4173] [--out review]
 import fs from 'node:fs';
 import path from 'node:path';

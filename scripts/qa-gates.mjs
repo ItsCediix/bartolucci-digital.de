@@ -10,7 +10,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, 'dist');
 const files = [];
 const walk = (dir) => {
   for (const e of fs.readdirSync(dir, {withFileTypes: true})) {

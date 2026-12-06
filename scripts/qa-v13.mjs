@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // QA v13: free flow, background, texts, "morgens" section, price footnote. Writes review/v13-qa.json and the
-// review screenshots; exit 1 when a gate fails. Needs `npx serve public -l 4173` running.
+// review screenshots; exit 1 when a gate fails. Needs `npx serve dist -l 4173` running.
 //  - page length of / at 1440 × 900 in viewport heights (gate ≤ 7.2; v13: 6.5, v16 made the story chapters 100vh: 7.1)
 //  - mouse-wheel scroll top -> bottom in 600 px steps, 80 ms pauses: scrollY grows monotonically, the visible
 //    text changes on every step (no stall); back to the top: no [data-beat] / section block left at opacity 0
@@ -13,10 +13,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
-import {renderOffer} from './build-static.mjs';
+import {renderOffer} from '../src/lib/render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, 'dist');
 const args = process.argv.slice(2);
 const opt = (n, def) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : def; };
 const BASE = opt('base', 'http://localhost:4173');

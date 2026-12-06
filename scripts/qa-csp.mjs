@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // v19 CSP hash gate. v18.1 shipped _headers with the hashes of the CRLF copy of index.html while the deploy serves
 // LF, so both inline scripts were refused and the live site ran in its no-JS fallback for a day. This gate reads
-// every HTML page in public/ as bytes and fails when
+// every HTML page in dist/ as bytes and fails when
 //   - a page contains \r\n (the hash in _headers would not match the deployed LF file),
 //   - an executable inline <script> (no src, not a JSON data block) has no matching sha256 in script-src,
 //   - a sha256 in script-src (or style-src) matches no inline block on any page (stale hash),
@@ -16,11 +16,11 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // optional first argument: another build output to check (e.g. a CRLF copy, to see the gate fail)
-const PUB = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'public');
+const PUB = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'dist');
 
 const headers = fs.readFileSync(path.join(PUB, '_headers'), 'utf8');
 const cspLine = /Content-Security-Policy:\s*(.+)/.exec(headers);
-if (!cspLine) { console.error('qa-csp: no Content-Security-Policy in public/_headers'); process.exit(1); }
+if (!cspLine) { console.error('qa-csp: no Content-Security-Policy in dist/_headers'); process.exit(1); }
 const directives = Object.fromEntries(cspLine[1].split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
   const [name, ...values] = s.split(/\s+/);
   return [name, values];
@@ -43,7 +43,7 @@ let styleCount = 0;
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 const sha = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('base64');
 
-const pages = fs.readdirSync(PUB).filter((f) => f.endsWith('.html')).sort();
+const pages = fs.readdirSync(PUB, {recursive: true}).filter((f) => f.endsWith('.html')).sort();
 for (const file of pages) {
   const bytes = fs.readFileSync(path.join(PUB, file));
   const crlf = bytes.includes(Buffer.from('\r\n'));

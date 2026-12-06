@@ -81,11 +81,6 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 .sk-faq .faq-item:first-child { margin-top: 0; }
 .faq-a p { color: var(--ink-2); max-width: var(--measure); }
 
-/* ---------- contact with the static harbour skyline (desktop.css is not loaded here; no ship drift, no cars) ---------- */
-.section-contact { position: relative; overflow: hidden; padding-top: clamp(80px, 9vw, 160px); padding-bottom: clamp(170px, 22vw, 320px); }
-.section-contact::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-2) 75%, transparent) 100%); z-index: 0; }
-.section-contact .wrap { position: relative; z-index: 2; }
-
 /* ---------- narrow screens ---------- */
 @media (max-width: 1100px) {
   .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -97,21 +92,10 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
   .sk-mock { margin-top: 8px; width: min(100%, 320px); }
   .sk-tag { position: static; display: block; width: auto; margin: -34px 0 10px; }
   .sk-phone { margin-inline: auto; }
-  .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .section:not(.section-contact) { padding: 56px 0; }
-  .section-contact { padding-top: 64px; padding-bottom: 170px; }
-  .skyline { height: 130px; }
   .sk-hero { padding-top: 28px; }
   .sk-grid { grid-template-columns: 1fr; }
   .sk-cta .btn { flex: 1 1 100%; }
-
-  .contact-val { font-size: 15px; }
-  /* as the mobile layout of the start page (mobile.css) */
-  .contact-lines { grid-template-columns: minmax(0, 1fr); }
-  .contact-line { font-size: 15.5px; padding: 15px 16px; gap: 12px; }
-  .contact-line .small { display: none; }
-  .site-footer .wrap { flex-direction: column; align-items: flex-start; }
-  .site-footer nav { flex-wrap: wrap; gap: 10px 22px; }
 }

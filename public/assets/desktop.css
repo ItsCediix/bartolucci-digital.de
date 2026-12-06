@@ -120,12 +120,6 @@ html[data-theme='dark'] #stage::after { --sweep-a: 0.10; }
    page stays within 6.5 viewport heights with the new "morgens" section */
 html[data-mode='desktop'] .section:not(.section-contact) { padding: clamp(56px, 4.4vw, 128px) 0; }
 
-/* ---------- contact section with the harbour skyline ---------- */
-.section-contact { position: relative; overflow: hidden; padding-top: clamp(96px, 12vw, 180px); padding-bottom: clamp(200px, 22vw, 320px); }
-/* v13: translucent, so the page background (#bg grain + fields) runs through this section too */
-.section-contact::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-2) 75%, transparent) 100%); z-index: 0; }
-.section-contact .wrap { position: relative; z-index: 2; }
-
 /* magnetic buttons (desktop + fine pointer only, set up by JS) */
 .magnetic { will-change: transform; }
 

@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Kontakt from '../components/Kontakt.astro';
+import {company, social} from '../config/site';
+import {renderJsonLd, renderOffer, validate} from '../lib/render.mjs';
+import offer from '../../public/data/offer.json';
+import chapters from '../../public/data/chapters.json';
+
+validate(offer, chapters, company);
+// site.css = these four files in one, built by scripts/build-css.mjs
+const styles = (import.meta.env.DEV ? ['base', 'scenes', 'desktop', 'mobile'] : ['site']).map((f) => `/assets/${f}.css`);
+---
+<BaseLayout
+  path="/"
+  title="Webdesign Hamburg: Website zum Festpreis | Bartolucci Digital"
+  description="Webdesign Hamburg zum Festpreis: Bartolucci Digital, gegründet von Luca-Kay Bartolucci und Cederic Langpaap. Eigene Website mit Betreuung, kein Tracking."
+  ogDescription="Eigene Website statt Baukasten, maßgeschneidert und danach betreut von Luca-Kay Bartolucci und Cederic Langpaap aus Hamburg."
+  styles={styles}
+  scripts={['/vendor/gsap.min.js', '/vendor/ScrollTrigger.min.js', '/vendor/lenis.min.js', '/assets/scenes.js', '/assets/desktop.js', '/assets/mobile.js']}
+  jsonLd={[renderJsonLd(company, offer, social)]}
+  hasKontakt
+>
+<main id="main">
+  <!-- story: copy left (three chapters, one per scene), rail, sticky stage right with the three DOM scenes (desktop);
+       the mobile script at the end of <body> turns the chapters into cards -->
+  <div class="story">
+    <div class="col-text">
+      <section class="chapter" id="k-hook" data-chapter="hook"><div class="chapter-inner">
+    <article data-chapter="hook" class="copy">
+        <h1 class="h-display">Eine Website für deinen Betrieb.</h1>
+        <p class="lead">Wir sind zwei Gründer aus Hamburg. Wir bauen dir eine eigene Website, die nach deinem Laden aussieht, und kümmern uns danach darum. <span class="on-desktop">Rechts</span><span class="on-mobile">Oben</span> siehst du, wie das aussieht. Scroll einfach weiter.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="#kontakt">Erstgespräch anfragen</a>
+          <a class="btn btn-ghost btn-lg" href="#k-website" data-scroll>Beispiel ansehen</a>
+        </div>
+      </article>
+      </div></section>
+
+      <section class="chapter" id="k-website" data-chapter="website"><div class="chapter-inner">
+    <article data-chapter="website" class="copy">
+        <h2 class="h-chapter" data-beat="1">Deine Website, maßgeschneidert.</h2>
+        <div class="body">
+          <p data-beat="1">Am Laptop und am Handy, aus einem Guss.</p>
+          <p data-beat="2">Preise und Öffnungszeiten stehen dort, wo deine Kunden nachsehen. Ändert sich etwas, reicht eine Nachricht an uns.</p>
+          <p data-beat="3">Anfragen landen direkt bei dir im Postfach. Wer uns schreibt, bekommt meistens am selben Tag eine Antwort.</p>
+        </div>
+        <ul class="facts" data-beat="3">
+          <li><strong>Eigene Gestaltung,</strong> kein Baukasten</li>
+          <li><strong>Schnell,</strong> ohne Cookies, ohne Tracking</li>
+          <li><strong>Live in etwa zehn Tagen,</strong> nach Erhalt deiner Inhalte</li>
+        </ul>
+        <p class="demo-note" data-beat="3"><span class="on-desktop">Rechts</span><span class="on-mobile">Oben</span>: Rad am Spritzenplatz – ein Demo-Projekt. Die Werkstatt ist erfunden, die Website haben wir gebaut.</p>
+        <p class="more-link" data-beat="3"><a href="#preise">Preise weiter unten</a></p>
+      </article>
+      </div></section>
+
+      <section class="chapter" id="k-betreuung" data-chapter="betreuung"><div class="chapter-inner">
+    <article data-chapter="betreuung" class="copy">
+        <h2 class="h-chapter" data-beat="1">Danach kümmern wir uns.</h2>
+        <div class="body">
+          <p data-beat="1">Für 49&nbsp;€ im Monat sind Hosting und Domain (Domainkosten bis 20&nbsp;€), regelmäßige Updates und kleine Änderungen abgedeckt.</p>
+        </div>
+        <ul class="facts">
+          <li data-beat="1"><strong>Kleine Änderungen,</strong> eine Nachricht reicht – Öffnungszeiten, Adresse, Preise: ohne Rechnung.</li>
+          <li data-beat="2"><strong>Hosting, Domain und Updates,</strong> läuft im Hintergrund – du merkst nichts davon.</li>
+          <li data-beat="3"><strong>Größere Änderungen,</strong> als Korrekturrunde für 79&nbsp;€.</li>
+        </ul>
+      </article>
+      </div></section>
+    </div>
+
+    <nav class="rail" aria-label="Abschnitte">
+      <ol>
+        <li><a href="#k-hook" data-rail="hook"><span class="dot"></span><span class="rail-label">Start</span></a></li>
+        <li><a href="#k-website" data-rail="website"><span class="dot"></span><span class="rail-label">Website</span></a></li>
+        <li><a href="#k-betreuung" data-rail="betreuung"><span class="dot"></span><span class="rail-label">Betreuung</span></a></li>
+        <li><a href="#ablauf" data-rail="ablauf"><span class="dot"></span><span class="rail-label">So läuft’s</span></a></li>
+        <li><a href="#preise" data-rail="preise"><span class="dot"></span><span class="rail-label">Preise</span></a></li>
+        <li><a href="#ueber-uns" data-rail="ueber-uns"><span class="dot"></span><span class="rail-label">Über uns</span></a></li>
+        <li><a href="#kontakt" data-rail="kontakt"><span class="dot"></span><span class="rail-label">Kontakt</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="col-panel">
+      <div class="panel-sticky">
+        <!-- the three scenes (decoration, aria-hidden). data-w / data-h = the scene's own canvas in scene pixels;
+             scenes.js scales it to fit, no frame around it -->
+        <div class="stage" id="stage" aria-hidden="true">
+<div class="scene" data-scene="hook" data-w="640" data-h="760"><div class="scene-fit"><div class="scene-in">
+  <div class="hk-cam">
+    <p class="hk-b hk-l">Du brauchst eine Website?</p>
+    <p class="hk-b hk-r">Eine, die nach deinem Laden aussieht – nicht nach Baukasten?</p>
+    <p class="hk-b hk-l">Und jemanden, der sich danach drum kümmert?</p>
+    <p class="hk-b hk-r hk-answer">Machen wir.</p>
+  </div>
+</div></div></div>
+
+<div class="scene" data-scene="website" data-w="1180" data-h="760"><div class="scene-fit"><div class="scene-in">
+  <p class="ws-tag">Demo-Projekt · erfunden</p>
+  <div class="ws-laptop">
+    <div class="ws-lid"><div class="ws-screen"><div class="demo demo-desk">
+      <div class="d-head d-blk"><b class="d-logo">RAD AM <i>SPRITZENPLATZ</i></b><span class="d-nav">Preise · Ablauf · Öffnungszeiten · Kontakt</span></div>
+      <p class="d-sub d-blk">FAHRRADWERKSTATT IN OTTENSEN</p>
+      <p class="d-h d-blk">REPARATUR AB <i>12&nbsp;€</i></p>
+      <p class="d-copy d-blk">Kleine Werkstatt direkt am Spritzenplatz. Einen Platten machen wir meistens, während Sie warten.</p>
+      <div class="d-row d-blk"><span class="d-open"><span class="d-dot"></span><span class="d-flip"><span class="d-flip-a">Öffnungszeiten</span><span class="d-flip-b" data-open-today>Heute geöffnet bis 18 Uhr</span></span></span><span class="d-btn">Termin anfragen</span></div>
+      <span class="d-sign d-blk">AUCH OHNE<br>TERMIN</span>
+    </div></div></div>
+    <div class="ws-base"></div>
+  </div>
+  <div class="ws-phone"><div class="ws-pscreen"><div class="demo demo-mob"><div class="d-scroll">
+    <b class="d-logo d-blk">RAD AM <i>SPRITZENPLATZ</i></b>
+    <p class="d-sub d-blk">FAHRRADWERKSTATT IN OTTENSEN</p>
+    <p class="d-h d-blk">REPARATUR<br>AB <i>12&nbsp;€</i></p>
+    <span class="d-btn d-blk">Termin anfragen</span>
+    <div class="d-hours">
+      <p class="d-hours-h">ÖFFNUNGSZEITEN</p>
+      <ol>
+        <li><span>Montag</span><span>9:30–18:00</span></li>
+        <li><span>Dienstag</span><span>9:30–18:00</span></li>
+        <li><span>Mittwoch</span><span>9:30–18:00</span></li>
+        <li><span>Donnerstag</span><span>9:30–18:00</span></li>
+        <li><span>Freitag</span><span>9:30–18:00</span></li>
+        <li><span>Samstag</span><span>10:00–14:00</span></li>
+        <li><span>Sonntag</span><span>geschlossen</span></li>
+      </ol>
+      <span class="d-today">HEUTE</span>
+    </div>
+    <p class="d-addr"><b>Rad am Spritzenplatz</b><br>Hamburg-Ottensen · auch ohne Termin</p>
+    <span class="d-btn">Termin anfragen</span>
+  </div></div></div></div>
+  <div class="ws-inquiry"><svg class="wi-check" viewBox="0 0 40 40"><path d="M9 21l7.5 7.5L31 13"/></svg><div><p class="wi-t">Neue Anfrage über die Website</p><p class="wi-s">„Bremsen quietschen. Passt es Donnerstag?“</p></div></div>
+</div></div></div>
+
+<div class="scene" data-scene="betreuung" data-w="1040" data-h="760"><div class="scene-fit"><div class="scene-in">
+  <p class="hk-b hk-l bt-ask">Ab Montag haben wir bis 19 Uhr auf – könnt ihr das ändern?</p>
+  <p class="hk-b hk-r hk-answer bt-done">Erledigt.</p>
+  <!-- v19.3 (Variante C): the map listing of the demo shop updates too. Neutral stylised map and our own pin in the
+       accent colour; Google Maps is named in text only (no Google logo, no red pin, no Google map styling) -->
+  <div class="bt-map">
+    <div class="bt-map-tile">
+      <i class="bt-road bt-road-a"></i><i class="bt-road bt-road-b"></i><i class="bt-block bt-block-a"></i><i class="bt-block bt-block-b"></i>
+      <span class="bt-map-pin"><svg viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.3" r="2.4"/></svg></span>
+    </div>
+    <div class="bt-map-body">
+      <p class="bt-map-name">Rad am Spritzenplatz</p>
+      <p class="bt-map-hours">Geöffnet · Mo bis <b>19 Uhr</b></p>
+      <p class="bt-map-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Auch auf Google Maps aktualisiert</p>
+    </div>
+  </div>
+  <div class="bt-card"><div class="demo bt-demo">
+    <div class="d-hours">
+      <p class="d-hours-h">ÖFFNUNGSZEITEN</p>
+      <ol>
+        <li class="bt-mon"><span>Montag<b class="bt-today">HEUTE</b></span><span>9:30 – <span class="bt-flip"><span class="bt-old">18 Uhr</span><span class="bt-new">19 Uhr</span></span></span></li>
+        <li><span>Dienstag</span><span>9:30 – 18 Uhr</span></li>
+        <li><span>Mittwoch</span><span>9:30 – 18 Uhr</span></li>
+        <li><span>Donnerstag</span><span>9:30 – 18 Uhr</span></li>
+        <li><span>Freitag</span><span>9:30 – 18 Uhr</span></li>
+        <li><span>Samstag</span><span>10 – 14 Uhr</span></li>
+        <li><span>Sonntag</span><span>geschlossen</span></li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="bt-status">
+    <span class="bt-item"><i class="bt-dot"><b></b></i>Hosting <em>läuft</em></span>
+    <span class="bt-item"><i class="bt-dot"><b></b></i>Domain <em>läuft</em></span>
+    <span class="bt-item"><i class="bt-dot"><b></b></i>Updates <em>läuft</em></span>
+  </div>
+</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sections after the story (both layouts) -->
+  <section class="section" id="ablauf" aria-labelledby="ablauf-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="ablauf-h">So läuft’s: drei Schritte bis zur Seite.</h2>
+      </div>
+      <ol class="timeline">
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Tag 1</p>
+          <div class="tl-body">
+            <h3>Gespräch</h3>
+            <dl class="tl-cols">
+              <div><dt>Du</dt><dd>erzählst, was dein Betrieb macht und was du brauchst. 30 Minuten, am Telefon oder bei dir vor Ort in Hamburg.</dd></div>
+              <div><dt>Wir</dt><dd>hören zu und fragen nach: Preise, Zeiten, Anfahrt, das Besondere an dir.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><path d="M20 4h26l10 10v38H20z"/><path d="M46 4v10h10"/><path d="M27 24h22M27 32h22M27 40h14"/></svg>
+              <p><strong>Danach hast du:</strong> ein kurzes schriftliches Angebot.</p>
+            </div>
+          </div>
+        </li>
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Tag 3–4</p>
+          <div class="tl-body">
+            <h3>Entwurf</h3>
+            <dl class="tl-cols">
+              <div><dt>Du</dt><dd>schickst uns Texte, Bilder und Öffnungszeiten.</dd></div>
+              <div><dt>Wir</dt><dd>bauen zuerst deine Startseite und schicken dir einen Link. Zwei Korrekturrunden sind im Preis drin, ab der dritten 79&nbsp;€.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="4" y="6" width="64" height="44" rx="4"/><path d="M4 15h64"/><path d="M10 10.5h.01M15 10.5h.01M20 10.5h.01"/><path d="M11 23h26M11 29h18"/><rect x="11" y="35" width="13" height="7" rx="1.5"/><rect x="44" y="22" width="18" height="20" rx="2"/></svg>
+              <p><strong>Danach hast du:</strong> den Entwurf deiner Startseite als Link.</p>
+            </div>
+          </div>
+        </li>
+        <li class="tl-step">
+          <p class="tl-when"><span class="tl-mark"></span>Tag ~10</p>
+          <div class="tl-body">
+            <h3>Live</h3>
+            <dl class="tl-cols">
+              <div><dt>Du</dt><dd>gibst die Seite frei.</dd></div>
+              <div><dt>Wir</dt><dd>richten Domain, Hosting, Impressum und Datenschutz ein und veröffentlichen die Seite – etwa zehn Tage nach Erhalt deiner Inhalte.</dd></div>
+            </dl>
+            <div class="tl-result">
+              <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="3" y="16" width="66" height="24" rx="12"/><circle class="tl-fill" cx="15" cy="28" r="4.5"/><path d="M26 28h34"/></svg>
+              <p><strong>Danach hast du:</strong> deine Website unter deiner Adresse, dazu alle Zugänge.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="preise" aria-labelledby="preise-h">
+    <div class="wrap price-wrap">
+      <div class="price-copy">
+        <h2 class="h-section" id="preise-h">Ein Preis für deine Website.</h2>
+        <p class="lead">Gestaltung, Aufbau und Livegang zum Festpreis. Danach betreuen wir die Seite für einen festen Betrag im Monat.</p>
+      </div>
+      <div class="price-col">
+        <Fragment set:html={renderOffer(offer, company)} />
+      </div>
+      <!-- v19.2: the FAQ is its own page, so it is linked where the questions come up (here and in the footer), not in
+           the jump-link navigation that only scrolls this page. Desktop: left column under the copy; narrow: after the card -->
+      <nav class="price-faq" aria-label="Häufige Fragen zum Preis">
+        <p class="price-faq-h">Noch Fragen zum Preis?</p>
+        <ul>
+          <li><a href="/faq#welche-laufenden-kosten-hat-eine-website">Welche laufenden Kosten kommen dazu?</a></li>
+          <li><a href="/faq#wie-bezahle-ich-die-website">Wie bezahle ich die Website?</a></li>
+          <li><a href="/faq#kann-ich-die-betreuung-kuendigen">Kann ich die Betreuung kündigen?</a></li>
+        </ul>
+        <a class="price-faq-all" href="/faq">Alle häufigen Fragen<span aria-hidden="true"> →</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" id="morgens" aria-labelledby="morgens-h">
+    <div class="wrap morgens-wrap">
+      <div class="morgens-copy">
+        <h2 class="h-section" id="morgens-h">Wenn du willst, arbeitet die Technik morgens für dich.</h2>
+        <p class="lead">Jeden Morgen eine kurze Nachricht in dein Postfach: welche Termine heute anstehen, welche Anfragen über Nacht reingekommen sind, wie das Wetter wird. Du liest dreißig Sekunden und weißt Bescheid.</p>
+        <p class="lead">Keine neue App, nichts zu lernen. Wir richten es einmal ein, danach läuft es im Hintergrund. Sag uns beim Gespräch einfach, ob du das willst.</p>
+        <p class="morgens-link"><a href="#kontakt">Frag uns danach</a></p>
+      </div>
+      <!-- frameless DOM scene like the story scenes (own canvas, scaled by scenes.js fit()); plays once -->
+      <div class="morgens-fig" aria-hidden="true">
+        <div class="stage" data-morning>
+          <div class="scene" data-scene="morgens" data-w="920" data-h="540"><div class="scene-fit"><div class="scene-in">
+            <p class="mg-chip mg-c1">Heute · 3 Termine</p>
+            <p class="mg-chip mg-c2 mg-r">2 Anfragen über Nacht</p>
+            <p class="mg-chip mg-c3">Trocken bis 16 Uhr, 12&nbsp;°C</p>
+            <div class="mg-msg"><p class="mg-time">07:00</p><p class="mg-text">Guten Morgen. Heute 3 Termine, 2 neue Anfragen, trocken bis 16 Uhr.</p></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ueber-uns" aria-labelledby="ueber-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h-section" id="ueber-h">Webdesign aus Hamburg: zwei Jungs, ein Festpreis.</h2>
+        <p class="lead">Wir machen Webdesign für Läden und Betriebe in Hamburg: eine Website zum Festpreis, danach betreuen wir die Technik. Zu zweit, kurze Wege: Du redest mit einem von uns, und der kümmert sich. Wir bauen Websites für Betriebe, die einen festen Ansprechpartner wollen statt eine Agentur, am Telefon oder bei dir vor Ort in Hamburg. Die Seite gehört am Ende dir: keine Plattformgebühren, kein Baukasten-Abo. Nach dem Start bleiben wir erreichbar, wenn sich etwas ändert.</p>
+      </div>
+      <ul class="team">
+        <li class="person">
+          <div class="card-photo-box"><picture><source type="image/avif" srcset="/assets/team/luca.avif"><img class="card-photo" src="/assets/team/luca.webp" alt="Porträt von Luca-Kay Bartolucci, Mitgründer und Geschäftsführer von Bartolucci Digital" width="480" height="600" loading="lazy" data-initials="LB"></picture></div>
+          <div class="person-text">
+            <h3>Luca-Kay Bartolucci</h3>
+            <p class="person-role">Konzept, Texte, dein Ansprechpartner</p>
+            <p>Luca kümmert sich um alles, was vor dem Code kommt: Gespräch, Angebot, Texte, Struktur. Du erklärst ihm deinen Laden einmal, danach musst du dich um nichts mehr kümmern.</p>
+          </div>
+        </li>
+        <li class="person">
+          <div class="card-photo-box"><picture><source type="image/avif" srcset="/assets/team/cederic.avif"><img class="card-photo" src="/assets/team/cederic.webp" alt="Porträt von Cederic Langpaap, Mitgründer und Geschäftsführer von Bartolucci Digital" width="480" height="600" loading="lazy" data-initials="CL"></picture></div>
+          <div class="person-text">
+            <h3>Cederic Langpaap</h3>
+            <p class="person-role">Technik, Hosting, Updates, Compliance</p>
+            <p>Cederic sorgt dafür, dass die Seite schnell lädt, auf jedem Gerät funktioniert und einfach läuft. Wenn du eine Änderung schickst, ist sie meistens am selben Tag drin.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Kontakt />
+</main>
+<script is:inline slot="end">/* v18 (M1): the static body is the desktop layout. On the mobile layout the three story chapters become cards
+   (.m-chapters > .m-card: the chapter's scene above its copy) and the sticky "Schreib uns" button appears (v18 M4: it
+   opens the same mailto as "Platz anfragen"); the stage column and the rail go. Same DOM as the v11 mobile body. */
+(function(){var d=document,h=d.documentElement;if(h.getAttribute('data-mode')!=='mobile')return;var hd=d.querySelector('[data-header]');if(hd)hd.classList.add('m-header');var main=d.getElementById('main'),story=main&&main.querySelector('.story');if(!story)return;var stage=d.getElementById('stage');var wrap=d.createElement('div');wrap.className='m-chapters';var chs=story.querySelectorAll('.chapter[data-chapter]');for(var i=0;i<chs.length;i++){var ch=chs[i],id=ch.getAttribute('data-chapter'),art=ch.querySelector('article');var card=d.createElement('div');card.className='m-card';card.setAttribute('data-chapter',id);var sc=stage&&stage.querySelector('[data-scene="'+id+'"]');if(sc){var dv=d.createElement('div');dv.className='m-stage';dv.setAttribute('aria-hidden','true');dv.style.aspectRatio=sc.getAttribute('data-w')+' / '+sc.getAttribute('data-h');var st=d.createElement('div');st.className='stage';st.appendChild(sc.cloneNode(true));dv.appendChild(st);card.appendChild(dv)}if(art)card.appendChild(art);wrap.appendChild(card)}main.replaceChild(wrap,story);for(var k=0;k<wrap.children.length;k++)wrap.children[k].id='k-'+wrap.children[k].getAttribute('data-chapter');var cta=d.createElement('a');cta.className='m-cta btn btn-primary';var pl=d.querySelector('#preise .price a.btn');cta.href=pl&&pl.getAttribute('href')||'#kontakt';cta.textContent='Schreib uns';main.parentNode.insertBefore(cta,main.nextSibling)})();
+</script>
+</BaseLayout>

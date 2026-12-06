@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// v19: local static server that sends the global headers of public/_headers (CSP included), so a wrong inline-script
+// v19: local static server that sends the global headers of dist/_headers (CSP included), so a wrong inline-script
 // hash shows up locally as "Refused to execute inline script" instead of only after the deploy (`serve` ignores
 // _headers). Clean URLs like Cloudflare (/impressum -> impressum.html), 404.html for unknown paths. No dependencies.
-//   node scripts/serve-headers.mjs [--port 4174] [--root public]
+//   node scripts/serve-headers.mjs [--port 4174] [--root dist]
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : def; };
 const PORT = +arg('port', 4174);
-const PUB = path.resolve(ROOT, arg('root', 'public'));
+const PUB = path.resolve(ROOT, arg('root', 'dist'));
 const TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml'};
 
 // the "/*" block of _headers: indented "Name: value" lines up to the next blank line
