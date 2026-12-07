@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqItem from '../components/FaqItem.astro';
+import Kontakt from '../components/Kontakt.astro';
 import {company} from '../config/site';
 import {faqPage} from '../lib/render.mjs';
 import faq from '../../public/data/faq.json';
@@ -15,8 +16,10 @@ const jsonLd = {'@context': 'https://schema.org', '@type': 'FAQPage', ...faqPage
   ogDescription="Kosten, Ablauf, Betreuung, Datenschutz: die häufigsten Fragen zu deiner Website, kurz beantwortet."
   breadcrumb="Häufige Fragen"
   jsonLd={[jsonLd]}
+  hasKontakt
 >
-<main class="legal faq">
+<main>
+<div class="legal faq">
   <a class="back" href="/">← Zur Startseite</a>
   <h1>Häufige Fragen</h1>
   <p class="faq-lead">Was kostet eine Website, wie lange dauert es, und was passiert nach dem Start? Hier sind die Fragen, die uns Betriebe am häufigsten stellen.</p>
@@ -27,9 +30,7 @@ const jsonLd = {'@context': 'https://schema.org', '@type': 'FAQPage', ...faqPage
       {g.items.map((it) => <FaqItem {...it} />)}
     </section>
   ))}
-  <div class="faq-cta">
-    <h2>Deine Frage war nicht dabei?</h2>
-    <p>Schreib uns an <a href={`mailto:${company.email}`}>{company.email}</a> oder ruf kurz an: <a href={`tel:${company.phone.e164}`}>{company.phone.display}</a>. Meistens antworten wir am selben Tag.</p>
-  </div>
+</div>
+<Kontakt lead="Deine Frage war nicht dabei? Meistens antworten wir am selben Tag." />
 </main>
 </BaseLayout>

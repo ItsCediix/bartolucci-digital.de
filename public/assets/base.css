@@ -534,8 +534,6 @@ html[data-theme='dark'] .cf-status[data-kind='err'] { color: #fda29b; }
 .faq-a p { margin-top: 0; }
 .faq-a p + p { margin-top: 10px; }
 .faq-a p:first-child { color: var(--ink); font-weight: 600; }
-.faq-cta { margin-top: 48px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-width: 860px; }
-.faq-cta h2 { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
 
 /* ---------- contact section with the harbour skyline ---------- */
