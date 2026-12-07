@@ -13,7 +13,6 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 /* ---------- hero ---------- */
 .sk-hero { padding-top: clamp(40px, 5vw, 112px); }
 .sk-hero-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 112px); align-items: center; }
-.sk-pill { display: inline-block; margin-bottom: 22px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .sk-h1 { font-size: clamp(40px, 4.6vw, 88px); hyphens: manual; }
 .sk-h1 span { display: block; color: var(--accent); }
 .sk-hero-copy .lead { margin-top: 22px; }
@@ -24,9 +23,9 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 /* ---------- phone mock-up: the real card page of the product at 390 px width (stempelkarte-cloudflare/public/app.css, same
    px values), zoomed to the phone; light page and navy card in both themes. Change it together with the product. ---------- */
 .sk-mock { margin: 0; justify-self: center; width: min(100%, 320px); }
-.sk-tag { margin-bottom: 10px; text-align: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
-.sk-phone { padding: 12px; border-radius: 44px; background: #0b1220; box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
-.sk-screen { zoom: 0.759; height: 704px; overflow: hidden; padding: 14px 18px 0; border-radius: 45px; background: #faf8f3; color: #0f172a; font-size: 17px; line-height: 1.5; }
+.sk-tag { margin-bottom: 16px; text-align: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
+.sk-phone { zoom: 1.12; margin-inline: auto; --phone-bg: #faf8f3; --phone-ink: #0f172a; }
+.sk-screen { zoom: 0.641; padding: 72px 18px 0; color: #0f172a; font-size: 17px; line-height: 1.5; }
 .sk-app-logo { display: block; height: 30px; width: auto; margin-bottom: 26px; }
 .sk-card { padding: 18px 18px 16px; border-radius: 22px; color: #fff; background: linear-gradient(140deg, #0f172a 0%, #26304f 55%, #5a6592 130%); box-shadow: 0 2px 6px rgba(11, 18, 32, 0.25), 0 18px 40px rgba(11, 18, 32, 0.22); }
 .sk-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
@@ -44,8 +43,9 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 .sk-code p { margin: 10px 0 4px; font-size: 18px; letter-spacing: 0.04em; }
 .sk-code b { font-size: 22px; font-weight: 800; letter-spacing: 0.12em; }
 .sk-code small { display: block; font-size: 15px; color: #566274; }
-/* staff scanner confirmation, at the lower edge of the phone */
-.sk-scan { position: relative; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; margin: -22px auto 0; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--sc-bubble); color: var(--sc-ink); box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
+.sk-msgs { height: 178px; margin-top: 16px; padding: 16px 18px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 18px; background: #fff; font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+/* staff scanner confirmation, below the phone */
+.sk-scan { position: relative; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; margin: 20px auto 0; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--sc-bubble); color: var(--sc-ink); box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
 .sk-scan b { display: block; font-size: 16px; line-height: 1.2; }
 .sk-scan small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.3; }
 .sk-check { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1d6b46; }
