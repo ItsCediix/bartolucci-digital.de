@@ -21,34 +21,31 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 .sk-pilot { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); max-width: var(--measure); font-size: 15px; color: var(--ink-2); }
 .sk-pilot strong { color: var(--ink); font-weight: 600; }
 
-/* ---------- phone mock-up (HTML/CSS, layout as the real web card of prototype V1; light card in both themes) ---------- */
-.sk-mock { position: relative; margin: 0; justify-self: center; width: min(100%, 460px); padding: 34px 0 0 0; }
-.sk-tag { position: absolute; top: 0; right: 0; width: min(100%, 320px); text-align: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
-.sk-phone { margin-left: auto; width: min(100%, 320px); padding: 12px; border-radius: 44px; background: #0b1220; box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
-.sk-screen { display: grid; gap: 12px; padding: 18px 14px 22px; border-radius: 34px; background: #faf8f3; color: #0f172a; }
-/* example card: the invented bike workshop of the start page demo (scenes.css .demo: cream #f1ece1, green #24503e,
-   orange #e0561c, condensed two-tone wordmark), so both pages tell the same story */
-.sk-card { padding: 16px 16px 14px; border-radius: 18px; color: #1b1c1a; background: #f1ece1; box-shadow: inset 0 0 0 1.5px #24503e; }
-.sk-card-name { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; transform: scaleX(0.82); transform-origin: 0 50%; }
-.sk-card-name i { font-style: normal; color: #24503e; }
-.sk-card-head small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #24503e; }
-.sk-stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 16px 0 12px; }
-.sk-stamps li { aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(36, 80, 62, 0.5); }
-.sk-stamps li.on { border: 0; background: #24503e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1ece1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 58% no-repeat; }
-.sk-card-foot b { white-space: nowrap; color: #e0561c; font-weight: 800; }
-.sk-card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; }
-.sk-card-foot span { color: #3d3e3a; text-align: right; font-weight: 600; }
-.sk-card-rule { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(36, 80, 62, 0.25); font-size: 11.5px; color: #5b5a54; }
-.sk-code { display: grid; justify-items: center; gap: 2px; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
-.sk-qr { width: 84px; height: 84px; fill: #0f172a; fill-rule: evenodd; margin-bottom: 6px; }
-.sk-code p { font-size: 14px; }
-.sk-code b { letter-spacing: 0.08em; }
-.sk-code small, .sk-msg small { font-size: 12px; color: #566274; }
-.sk-msg { padding: 12px 14px; border-radius: 18px; background: #fff; border-left: 4px solid #24503e; font-size: 13.5px; line-height: 1.4; }
-.sk-msg b { display: block; font-size: 15px; }
-.sk-msg p { margin: 2px 0 4px; color: #334155; }
-/* staff scanner confirmation, overlapping the phone at the left but not the QR code */
-.sk-scan { position: absolute; left: -20px; top: 46%; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--sc-bubble); color: var(--sc-ink); box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); max-width: 290px; }
+/* ---------- phone mock-up: the real card page of the product at 390 px width (stempelkarte-cloudflare/public/app.css, same
+   px values), zoomed to the phone; light page and navy card in both themes. Change it together with the product. ---------- */
+.sk-mock { margin: 0; justify-self: center; width: min(100%, 320px); }
+.sk-tag { margin-bottom: 10px; text-align: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
+.sk-phone { padding: 12px; border-radius: 44px; background: #0b1220; box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
+.sk-screen { zoom: 0.759; height: 704px; overflow: hidden; padding: 14px 18px 0; border-radius: 45px; background: #faf8f3; color: #0f172a; font-size: 17px; line-height: 1.5; }
+.sk-app-logo { display: block; height: 30px; width: auto; margin-bottom: 26px; }
+.sk-card { padding: 18px 18px 16px; border-radius: 22px; color: #fff; background: linear-gradient(140deg, #0f172a 0%, #26304f 55%, #5a6592 130%); box-shadow: 0 2px 6px rgba(11, 18, 32, 0.25), 0 18px 40px rgba(11, 18, 32, 0.22); }
+.sk-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.sk-card-head img { width: 34px; height: 34px; }
+.sk-card-head b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.sk-card-head small { display: block; font-size: 13px; line-height: 1.5; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #96caeb; }
+.sk-stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sk-stamps li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.45); }
+.sk-stamps li.on { background: #fbfcfd; border: 2px solid #fbfcfd; }
+.sk-stamps svg { width: 22px; height: 22px; fill: none; stroke: #0f172a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sk-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 15px; color: #dbe3f1; }
+.sk-card-foot b { font-weight: 800; color: #fff; }
+.sk-code { position: relative; margin-top: 16px; padding: 20px 18px 26px; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.09); }
+.sk-qr { display: block; width: 260px; max-width: 100%; margin: 0 auto; stroke: #0f172a; }
+.sk-code p { margin: 10px 0 4px; font-size: 18px; letter-spacing: 0.04em; }
+.sk-code b { font-size: 22px; font-weight: 800; letter-spacing: 0.12em; }
+.sk-code small { display: block; font-size: 15px; color: #566274; }
+/* staff scanner confirmation, at the lower edge of the phone */
+.sk-scan { position: relative; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 100%; margin: -22px auto 0; padding: 12px 16px 12px 12px; border-radius: 18px; background: var(--sc-bubble); color: var(--sc-ink); box-shadow: var(--sc-shadow), 0 0 0 1px var(--sc-edge); }
 .sk-scan b { display: block; font-size: 16px; line-height: 1.2; }
 .sk-scan small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.3; }
 .sk-check { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1d6b46; }
@@ -88,13 +85,6 @@ html[data-theme='dark'] #bg .grain { opacity: 0.05; }
 }
 
 /* ---------- narrow screens ---------- */
-@media (max-width: 1200px) {
-  /* the scanner bubble sits under the phone instead of over it, where it would cover the QR code */
-  .sk-scan { position: relative; left: auto; top: auto; margin: -28px auto 0; width: max-content; max-width: 100%; }
-  .sk-mock { margin-top: 8px; width: min(100%, 320px); }
-  .sk-tag { position: static; display: block; width: auto; margin: -34px 0 10px; }
-  .sk-phone { margin-inline: auto; }
-}
 @media (max-width: 1100px) {
   .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

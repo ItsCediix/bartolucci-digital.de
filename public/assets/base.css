@@ -240,7 +240,7 @@ html[data-theme='dark'] .theme-toggle .ico-sun { display: none; }
 html[data-theme='dark'] .theme-toggle .ico-moon { display: block; }
 
 /* ---------- v19 (C3): main navigation, jump links to the sections ----------
-   Wide screens: a row of text links left of the theme toggle, header height unchanged. Below 900 px and in the mobile
+   Wide screens: a row of text links left of the theme toggle, header height unchanged. Below 1000 px and in the mobile
    layout shared.js sets .nav-compact on the header: the links move into a panel under the header, opened by the round
    menu button (aria-expanded, closes on link click, Escape, click outside, focus leaving). Without JS the links stay a
    row that scrolls sideways. "Kontakt" is a link only where the header has no Kontakt button (mobile layout). */

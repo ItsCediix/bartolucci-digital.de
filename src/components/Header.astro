@@ -1,18 +1,18 @@
 ---
 // isHome: the jump links stay on the page (#preise) instead of leading to the start page (/#preise).
 // hasKontakt: the page has its own <Kontakt />, so "Kontakt" scrolls there.
-// Subpages show the page list from `pages` instead of the start page's jump links; the current page is marked.
+// Start page: jump links, then the other pages from `pages`. Subpages: only `pages`, the current page is marked.
 import {company, nav, pages} from '../config/site';
 const {isHome = false, hasKontakt = false, path = ''} = Astro.props;
 const kontakt = hasKontakt ? '#kontakt' : '/#kontakt';
 ---
 <header class="site-header" data-header>
   <a class="brand" href="/"><img class="logo-light" src="/assets/logo.svg" alt="Bartolucci Digital, zur Startseite" width="128" height="36"><img class="logo-dark" src="/assets/logo-dark.svg" alt="Bartolucci Digital, zur Startseite" width="128" height="36"></a>
-  <!-- Inline on wide screens, a menu behind the button below 900 px and in the mobile layout (shared.js) -->
+  <!-- Inline on wide screens, a menu behind the button below 1000 px and in the mobile layout (shared.js) -->
   <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
       {isHome
-        ? nav.map((n) => <li><a href={`#${n.anchor}`} data-nav>{n.label}</a></li>)
+        ? [...nav.map((n) => <li><a href={`#${n.anchor}`} data-nav>{n.label}</a></li>), ...pages.filter((p) => p.href !== '/').map((p) => <li><a href={p.href}>{p.label}</a></li>)]
         : pages.map((p) => <li><a href={p.href} aria-current={p.href === path ? 'page' : undefined} data-nav>{p.label}</a></li>)}
       <li class="main-nav-contact"><a href={kontakt} data-nav>Kontakt</a></li>
     </ul>

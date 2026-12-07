@@ -78,7 +78,7 @@ if (!location.hash) window.scrollTo(0, 0);
     onScroll();
   }
 
-  /* ---------- v19 (C3): main navigation. Below 900 px and in the mobile layout the jump links sit in a panel under
+  /* ---------- v19 (C3): main navigation. Below 1000 px and in the mobile layout the jump links sit in a panel under
      the header (.nav-compact, base.css), opened by the menu button. Disclosure pattern, not a modal: the panel closes
      on a link click, on Escape (focus back to the button), on a click outside and when the focus leaves the header.
      The scroll itself is done by desktop.js / mobile.js (Lenis) or natively. ---------- */
@@ -92,7 +92,7 @@ if (!location.hash) window.scrollTo(0, 0);
       if (focusBtn) navBtn.focus();
     };
     var compact = function () {
-      var on = html.getAttribute('data-mode') === 'mobile' || innerWidth < 900;
+      var on = html.getAttribute('data-mode') === 'mobile' || innerWidth < 1000;
       header.classList.toggle('nav-compact', on);
       if (!on) setOpen(false);
     };

@@ -42,8 +42,8 @@ import Kontakt from '../components/Kontakt.astro';
 ```
 
 Ohne Kontaktbereich `<Kontakt />` und `hasKontakt` weglassen. Sitemap, Cache-Regeln und CSP entstehen beim Build.
-Von Hand: Zeile in `public/llms.txt`; ins Menü der Unterseiten kommt die Seite mit einer Zeile in `pages`
-(`src/config/site.ts`). Die Startseite behält ihre Sprunglinks aus `nav`.
+Von Hand: Zeile in `public/llms.txt`; ins Menü kommt die Seite mit einer Zeile in `pages`
+(`src/config/site.ts`). Auf der Startseite stehen davor die Sprunglinks aus `nav`.
 
 ## Befehle
 

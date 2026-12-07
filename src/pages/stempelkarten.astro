@@ -54,21 +54,21 @@ const jsonLd = {
       <figure class="sk-mock" aria-label="Beispiel: die digitale Stempelkarte der erfundenen Fahrradwerkstatt Rad am Spritzenplatz auf dem Handy, 4 von 5 Stempeln, daneben die Bestätigung im Scanner des Personals">
         <figcaption class="sk-tag">Beispielkarte · Werkstatt erfunden</figcaption>
         <div class="sk-phone" aria-hidden="true">
+          <!-- the customer's card page of the product (stempelkarte-cloudflare: views.js cardPage, app.css), same sizes and texts -->
           <div class="sk-screen">
+            <img class="sk-app-logo" src="/assets/logo.svg" alt="" width="124" height="35">
             <div class="sk-card">
-              <div class="sk-card-head"><div><b class="sk-card-name">RAD AM <i>SPRITZENPLATZ</i></b><small>Fahrradwerkstatt in Ottensen</small></div></div>
+              <div class="sk-card-head"><img src="/assets/logo-mark-light.svg" alt="" width="34" height="34"><div><b>Rad am Spritzenplatz</b><small>Stempelkarte</small></div></div>
               <ol class="sk-stamps">
-                <li class="on"></li><li class="on"></li><li class="on"></li><li class="on sk-new"></li><li></li>
+                <li class="on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></li><li class="on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></li><li class="on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></li><li class="on sk-new"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></li><li></li>
               </ol>
-              <div class="sk-card-foot"><b>4 von 5</b><span>Prämie: Frühjahrs-Check gratis</span></div>
-              <p class="sk-card-rule">1 Stempel pro Reparatur oder Inspektion</p>
+              <div class="sk-card-foot"><b>4 von 5</b><span>5 Stempel = Frühjahrs-Check gratis</span></div>
             </div>
             <div class="sk-code">
-              <svg viewBox="0 0 21 21" class="sk-qr"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zM12 2h1v3h-1zM8 4h3v2H8zM9 8h3v1H9zM0 9h2v2H0zM4 8h3v2H4zM13 8h2v3h-2zM17 9h4v1h-4zM9 11h2v3H9zM15 12h3v2h-3zM19 12h2v4h-2zM12 15h2v2h-2zM8 17h3v1H8zM15 17h3v4h-3zM10 19h3v2h-3zM19 18h2v3h-2z"/></svg>
+              <svg viewBox="0 0 31 31" class="sk-qr" shape-rendering="crispEdges"><path d="M1 1.5h7m1 0h1m1 0h6m1 0h4m1 0h7M1 2.5h1m5 0h1m1 0h2m2 0h2m2 0h2m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h3m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m1 0h1m2 0h3m2 0h1M1 9.5h1m1 0h2m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h2M3 10.5h1m1 0h2m2 0h1m1 0h2m1 0h3m2 0h7m3 0h1M3 11.5h1m1 0h1m1 0h1m2 0h5m2 0h2m2 0h4m2 0h2M1 12.5h1m1 0h1m1 0h1m2 0h3m1 0h1m4 0h1m1 0h4m1 0h1m4 0h1M1 13.5h2m4 0h2m2 0h2m2 0h2m1 0h1m5 0h1m1 0h2M2 14.5h3m3 0h1m4 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3M1 15.5h1m3 0h3m1 0h1m2 0h3m1 0h2m1 0h4m2 0h1m1 0h3M1 16.5h1m1 0h3m3 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1M1 17.5h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h3m2 0h3m2 0h2m1 0h1M9 18.5h3m3 0h1m1 0h2m3 0h1m1 0h1m1 0h3M1 19.5h1m3 0h1m1 0h1m3 0h1m2 0h5m2 0h1m2 0h2m1 0h1M3 20.5h1m1 0h2m3 0h1m1 0h4m2 0h1m2 0h2m1 0h1m2 0h1M2 21.5h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h3m1 0h7M9 22.5h2m2 0h1m2 0h2m1 0h1m1 0h1m3 0h5M1 23.5h7m1 0h5m1 0h2m1 0h4m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h2m3 0h3m4 0h1m3 0h2M1 25.5h1m1 0h3m1 0h1m2 0h2m6 0h1m2 0h5m1 0h1m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 27.5h1m1 0h3m1 0h1m1 0h2m8 0h2m3 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m2 0h3m1 0h1m2 0h1m3 0h2m3 0h1m1 0h1M1 29.5h7m1 0h1m1 0h1m1 0h2m1 0h1m3 0h5m3 0h1"/></svg>
               <p>Code <b>K7M-4QX</b></p>
-              <small>An der Kasse vorzeigen</small>
+              <small>An der Kasse vorzeigen. Das Personal scannt den Code und du bekommst deinen Stempel.</small>
             </div>
-            <div class="sk-msg"><b>Noch 1 Stempel</b><p>Beim nächsten Stempel gibt es: Frühjahrs-Check gratis.</p><small>Hinweis zur Karte</small></div>
           </div>
         </div>
         <div class="sk-scan" aria-hidden="true">

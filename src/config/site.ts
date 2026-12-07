@@ -95,7 +95,7 @@ export const nav = [
   {label: 'Über uns', anchor: 'ueber-uns'},
 ];
 
-// Header menu on all pages except the start page (the start page keeps its jump links above).
+// Header menu: the whole list on subpages; the start page shows its jump links above, then these without "Webdesign".
 // One entry per page we offer; a new subpage only needs a line here to appear in the menu.
 export const pages = [
   {label: 'Webdesign', href: '/'},
