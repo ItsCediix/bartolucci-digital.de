@@ -506,10 +506,10 @@ html[data-theme='dark'] .cf-status[data-kind='err'] { color: #fda29b; }
   background:
     var(--i) right 25px top 17px / 18px 9px,
     var(--i) right 22px top 20px / 2px 3px,
-    var(--i) right 50px top 23px / 3px 3px,
-    var(--i) right 54px top 21px / 3px 5px,
-    var(--i) right 58px top 19px / 3px 7px,
-    var(--i) right 62px top 17px / 3px 9px,
+    var(--i) right 50px top 17px / 3px 9px,
+    var(--i) right 54px top 19px / 3px 7px,
+    var(--i) right 58px top 21px / 3px 5px,
+    var(--i) right 62px top 23px / 3px 3px,
     var(--phone-bg);
 }
 .phone::before, .phone::after {
