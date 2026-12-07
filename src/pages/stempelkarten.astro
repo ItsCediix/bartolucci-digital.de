@@ -20,7 +20,7 @@ const jsonLd = {
       url: url,
       provider: {'@id': ORG_ID},
       areaServed: {'@type': 'City', name: company.areaServed},
-      audience: {'@type': 'BusinessAudience', name: 'Friseure, Barbershops, Cafés, Restaurants und Bäckereien'},
+      audience: {'@type': 'BusinessAudience', name: 'Friseure, Barbershops, Cafés, Restaurants, Bäckereien und Werkstätten'},
     },
     {'@type': 'FAQPage', '@id': url + '#fragen', ...faqPage(url, data.faq)},
   ],
@@ -43,7 +43,7 @@ const jsonLd = {
       <div class="sk-hero-copy">
         <p class="sk-pill">Digitale Stempelkarte · Pilotphase</p>
         <h1 class="h-display sk-h1" id="sk-h1">Die Stempelkarte <span>aufs Handy, ohne App.</span></h1>
-        <p class="lead">Deine Kunden sammeln Stempel auf dem Handy statt auf Pappe, und du siehst, wer wiederkommt. Wir richten alles ein: Karte, Aufsteller, Einweisung. Für Friseure, Barbershops, Cafés, Restaurants und Bäckereien in Hamburg.</p>
+        <p class="lead">Deine Kunden sammeln Stempel auf dem Handy statt auf Pappe, und du siehst, wer wiederkommt. Wir richten alles ein: Karte, Aufsteller, Einweisung. Für Friseure, Barbershops, Cafés, Restaurants, Bäckereien und Werkstätten in Hamburg.</p>
         <div class="sk-cta">
           <a class="btn btn-primary btn-lg" href={pilotMail}>Pilotgeschäft werden<svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3"/></svg></a>
           <a class="btn btn-ghost btn-lg" href="#so-gehts">So funktioniert’s</a>
@@ -51,29 +51,29 @@ const jsonLd = {
         <p class="sk-pilot"><strong>Pilotphase:</strong> Die Stempelkarte ist fertig gebaut und läuft bei uns im Testbetrieb. Jetzt suchen wir die ersten Geschäfte in Hamburg, die sie mit uns einführen.</p>
       </div>
 
-      <figure class="sk-mock" aria-label="Beispiel: eine digitale Stempelkarte auf dem Handy mit 9 von 10 Stempeln, daneben die Bestätigung im Scanner des Personals">
-        <figcaption class="sk-tag">Beispielkarte · Café erfunden</figcaption>
+      <figure class="sk-mock" aria-label="Beispiel: die digitale Stempelkarte der erfundenen Fahrradwerkstatt Rad am Spritzenplatz auf dem Handy, 4 von 5 Stempeln, daneben die Bestätigung im Scanner des Personals">
+        <figcaption class="sk-tag">Beispielkarte · Werkstatt erfunden</figcaption>
         <div class="sk-phone" aria-hidden="true">
           <div class="sk-screen">
             <div class="sk-card">
-              <div class="sk-card-head"><span class="sk-card-logo"><i></i><i></i></span><div><b>Café am Eck</b><small>Stempelkarte</small></div></div>
+              <div class="sk-card-head"><div><b class="sk-card-name">RAD AM <i>SPRITZENPLATZ</i></b><small>Fahrradwerkstatt in Ottensen</small></div></div>
               <ol class="sk-stamps">
-                <li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li>
                 <li class="on"></li><li class="on"></li><li class="on"></li><li class="on sk-new"></li><li></li>
               </ol>
-              <div class="sk-card-foot"><b>9 von 10</b><span>10 Stempel = 1 Kaffee aufs Haus</span></div>
+              <div class="sk-card-foot"><b>4 von 5</b><span>Prämie: Frühjahrs-Check gratis</span></div>
+              <p class="sk-card-rule">1 Stempel pro Reparatur oder Inspektion</p>
             </div>
             <div class="sk-code">
               <svg viewBox="0 0 21 21" class="sk-qr"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zM12 2h1v3h-1zM8 4h3v2H8zM9 8h3v1H9zM0 9h2v2H0zM4 8h3v2H4zM13 8h2v3h-2zM17 9h4v1h-4zM9 11h2v3H9zM15 12h3v2h-3zM19 12h2v4h-2zM12 15h2v2h-2zM8 17h3v1H8zM15 17h3v4h-3zM10 19h3v2h-3zM19 18h2v3h-2z"/></svg>
               <p>Code <b>K7M-4QX</b></p>
               <small>An der Kasse vorzeigen</small>
             </div>
-            <div class="sk-msg"><b>Noch 1 Stempel</b><p>Beim nächsten Stempel gibt es: 1 Kaffee aufs Haus.</p><small>Hinweis zur Karte</small></div>
+            <div class="sk-msg"><b>Noch 1 Stempel</b><p>Beim nächsten Stempel gibt es: Frühjahrs-Check gratis.</p><small>Hinweis zur Karte</small></div>
           </div>
         </div>
         <div class="sk-scan" aria-hidden="true">
           <span class="sk-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><b>Stempel gesetzt</b><small>9 von 10 · noch 1 bis zur Prämie</small></div>
+          <div><b>Stempel gesetzt</b><small>4 von 5 · noch 1 bis zur Prämie</small></div>
         </div>
       </figure>
     </div>
@@ -124,7 +124,7 @@ const jsonLd = {
             </dl>
             <div class="tl-result">
               <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><circle cx="36" cy="28" r="22"/><path d="M25 28.5l7.5 7.5L48 20.5"/></svg>
-              <p><strong>Danach hat dein Kunde:</strong> einen Stempel mehr, und nach 10 Stempeln die Prämie, die du festlegst.</p>
+              <p><strong>Danach hat dein Kunde:</strong> einen Stempel mehr, und nach der Zahl Stempel, die du festlegst, seine Prämie.</p>
             </div>
           </div>
         </li>
@@ -146,8 +146,8 @@ const jsonLd = {
         </li>
         <li class="sk-benefit">
           <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="14" y="20" width="44" height="30" rx="3"/><path d="M10 20h52v-8H10zM36 12v38"/><path d="M36 12c-4-8-14-8-14-2s10 2 14 2c4 0 14 4 14-2s-10-6-14 2z"/></svg>
-          <h3>Prämie nach 10 Stempeln.</h3>
-          <p>Du legst fest, was es gibt: den Kaffee aufs Haus, Rabatt auf den nächsten Haarschnitt, das Brötchen extra. Dein Team löst die Prämie mit demselben Scan ein.</p>
+          <h3>Prämie nach deinen Regeln.</h3>
+          <p>Du legst fest, wie viele Stempel es braucht und was es gibt: den Kaffee aufs Haus nach 10 Besuchen, den Frühjahrs-Check nach 5 Reparaturen. Dein Team löst die Prämie mit demselben Scan ein.</p>
         </li>
         <li class="sk-benefit">
           <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><path d="M22 40V26a14 14 0 0 1 28 0v14l4 5H18z"/><path d="M31 50a5 5 0 0 0 10 0"/></svg>
@@ -157,7 +157,7 @@ const jsonLd = {
         <li class="sk-benefit">
           <svg class="tl-draw" viewBox="0 0 72 56" aria-hidden="true"><rect x="10" y="10" width="52" height="34" rx="4"/><path d="M10 14l26 18 26-18"/><circle class="tl-fill" cx="58" cy="12" r="6"/></svg>
           <h3>Angebote nur an die, die sie wollen.</h3>
-          <p>Du schreibst ein Angebot und siehst vorher eine Vorschau. Es geht nur an Kunden, die ausdrücklich zugestimmt haben, und höchstens einmal pro Woche.</p>
+          <p>Du schreibst ein Angebot, etwa „Zeit für den Frühjahrs-Check“, und siehst vorher eine Vorschau. Es geht nur an Kunden, die ausdrücklich zugestimmt haben, und höchstens einmal pro Woche.</p>
         </li>
       </ul>
     </div>
