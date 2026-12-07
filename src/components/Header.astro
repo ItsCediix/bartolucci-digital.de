@@ -1,8 +1,9 @@
 ---
 // isHome: the jump links stay on the page (#preise) instead of leading to the start page (/#preise).
 // hasKontakt: the page has its own <Kontakt />, so "Kontakt" scrolls there.
-import {company, nav} from '../config/site';
-const {isHome = false, hasKontakt = false} = Astro.props;
+// Subpages show the page list from `pages` instead of the start page's jump links; the current page is marked.
+import {company, nav, pages} from '../config/site';
+const {isHome = false, hasKontakt = false, path = ''} = Astro.props;
 const kontakt = hasKontakt ? '#kontakt' : '/#kontakt';
 ---
 <header class="site-header" data-header>
@@ -10,7 +11,9 @@ const kontakt = hasKontakt ? '#kontakt' : '/#kontakt';
   <!-- Inline on wide screens, a menu behind the button below 900 px and in the mobile layout (shared.js) -->
   <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
     <ul>
-      {nav.map((n) => <li><a href={`${isHome ? '' : '/'}#${n.anchor}`} data-nav>{n.label}</a></li>)}
+      {isHome
+        ? nav.map((n) => <li><a href={`#${n.anchor}`} data-nav>{n.label}</a></li>)
+        : pages.map((p) => <li><a href={p.href} aria-current={p.href === path ? 'page' : undefined} data-nav>{p.label}</a></li>)}
       <li class="main-nav-contact"><a href={kontakt} data-nav>Kontakt</a></li>
     </ul>
   </nav>

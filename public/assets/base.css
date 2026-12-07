@@ -248,6 +248,7 @@ html[data-theme='dark'] .theme-toggle .ico-moon { display: block; }
 .main-nav ul { display: flex; align-items: center; gap: 2px; }
 .main-nav a { display: block; padding: 9px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color 0.2s, background 0.2s; }
 .main-nav a:hover { color: var(--ink); background: var(--accent-soft); }
+.main-nav a[aria-current='page'] { color: var(--ink); background: var(--accent-soft); }
 .main-nav a:focus-visible { border-radius: 999px; }
 html:not([data-mode='mobile']) .main-nav-contact { display: none; }
 html:not(.js) .main-nav { overflow-x: auto; }

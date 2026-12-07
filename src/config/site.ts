@@ -95,6 +95,14 @@ export const nav = [
   {label: 'Über uns', anchor: 'ueber-uns'},
 ];
 
+// Header menu on all pages except the start page (the start page keeps its jump links above).
+// One entry per page we offer; a new subpage only needs a line here to appear in the menu.
+export const pages = [
+  {label: 'Webdesign', href: '/'},
+  {label: 'Stempelkarten', href: '/stempelkarten'},
+  {label: 'FAQ', href: '/faq'},
+];
+
 export const footerNav = [
   {label: 'Häufige Fragen', href: '/faq'},
   {label: 'Impressum', href: '/impressum'},
