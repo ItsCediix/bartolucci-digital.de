@@ -30,6 +30,14 @@
   // v18: the chapters come from the static markup (one .chapter section per story scene), not from site-data.js
   var chapters = Array.prototype.slice.call(d.querySelectorAll('.chapter[data-chapter]')).map(function (el) { return {id: el.getAttribute('data-chapter'), el: el}; });
 
+  // Search engines render the page without scrolling: until the first scroll the copy below the fold stays visible
+  // (desktop.css .at-rest), then the reveals' start states apply. Only when the next chapter starts below the first
+  // screen, so nobody sees the switch.
+  if (!RM && !(window.scrollY > 0) && chapters[1] && chapters[1].el.getBoundingClientRect().top >= innerHeight) {
+    html.classList.add('at-rest');
+    addEventListener('scroll', function () { html.classList.remove('at-rest'); }, {once: true, passive: true});
+  }
+
   S.fit(stage);
   var scenes = S.collect(stage);
 

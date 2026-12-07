@@ -70,6 +70,8 @@ html[data-mode='mobile'] .story, html[data-mode='mobile'] .rail { display: none;
   /* v13: the other sections after the story reveal once as well (desktop.js revealSection) */
   html.js[data-mode='desktop'] :is(#ablauf, #preise, #morgens, #ueber-uns) > .wrap > * { opacity: 0; transform: translateY(40px); }
 }
+/* before the first scroll (desktop.js): all copy visible, over the start states above and GSAP's inline ones */
+html.at-rest :is(.chapter .copy, .chapter .copy [data-beat], .chapter .copy ul[data-beat] > li, #kontakt > .wrap, :is(#ablauf, #preise, #morgens, #ueber-uns) > .wrap > *) { opacity: 1 !important; }
 
 /* word / line reveals (set up by JS, so without JS everything is simply visible) */
 .copy .w { display: inline-block; will-change: transform, opacity; }
