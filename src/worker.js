@@ -36,8 +36,9 @@ async function handleKontakt(request, env) {
   }
   const get = (k) => String(form.get(k) ?? '').trim();
 
-  // Honeypot: für Menschen unsichtbar, Bots füllen es aus → still „Erfolg“ melden, nichts senden
-  if (get('website')) return reply(200, { ok: true });
+  // Honeypot: für Menschen unsichtbar, Bots füllen es aus. Nicht verwerfen (auch ein KI-Agent eines echten Kunden
+  // könnte es ausfüllen), sondern normal prüfen und zustellen, aber als Spam-Verdacht markieren; Antwort bleibt „Erfolg“
+  const honeypot = get('website');
 
   const data = {
     name: get('name'),
@@ -59,6 +60,9 @@ async function handleKontakt(request, env) {
   const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');
   const text = [
     'Neue Anfrage über das Kontaktformular auf bartolucci-digital.de',
+    ...(honeypot
+      ? ['', `⚠ Spam-Verdacht: Das unsichtbare Feld „website“ war ausgefüllt (Inhalt: ${oneLine(honeypot).slice(0, 200)}). Wahrscheinlich ein Bot – bitte vor dem Antworten prüfen.`]
+      : []),
     '',
     `Name:     ${oneLine(data.name)}`,
     `Firma:    ${oneLine(data.firma) || '–'}`,
@@ -78,7 +82,7 @@ async function handleKontakt(request, env) {
       from: { email: env.KONTAKT_FROM, name: 'Website-Kontaktformular' },
       to: env.KONTAKT_TO,
       replyTo: { email: oneLine(data.email), name: oneLine(data.name) },
-      subject: `Kontaktanfrage: ${oneLine(data.name)}${data.firma ? ` (${oneLine(data.firma)})` : ''}`.slice(0, 180),
+      subject: `${honeypot ? '[Spam-Verdacht] ' : ''}Kontaktanfrage: ${oneLine(data.name)}${data.firma ? ` (${oneLine(data.firma)})` : ''}`.slice(0, 180),
       text,
     });
   } catch (e) {
